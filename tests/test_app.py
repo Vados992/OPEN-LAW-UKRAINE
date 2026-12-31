@@ -204,9 +204,7 @@ def test_model_contract(client, monkeypatch, bad):
         def json(self):
             return {
                 "message": {
-                    "content": json.dumps(
-                        dict(id=1, quote=quote, summary=quote + (" 988" if bad else ""))
-                    )
+                    "content": json.dumps(dict(summary=quote + (" 988" if bad else "")))
                 }
             }
 
@@ -278,3 +276,9 @@ def test_archived_roll_call_discovery(client):
     assert client.get("/api/status").json()["pending_votes"] == 50
     with pytest.raises(ValueError):
         worker.schedule_votes(["https://invalid.invalid/"])
+
+
+def test_model_input_boundary():
+    one = "Перший завершений фрагмент містить пояснення, умови та обмеження."
+    assert adviser.excerpt(one + " " + ("слово " * 300)) == one
+    assert adviser.excerpt("незавершений " * 300) == ""
