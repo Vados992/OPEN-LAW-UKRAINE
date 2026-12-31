@@ -212,3 +212,26 @@ def test_model_contract(client, monkeypatch, bad):
 
     monkeypatch.setattr(adviser.httpx, "post", lambda *a, **kw: Fake())
     assert bool(adviser.model("Що сказано?", [dict(content=quote)])) is (not bad)
+
+
+def test_prioritize_only_listed_documents(client):
+    with connect() as db:
+        db.execute(
+            "insert into catalogue(reg,title) values('9988-20','Тестовий запит')"
+        )
+    assert client.post("/api/prioritize?reg=bad").status_code == 404
+    assert client.post("/api/prioritize?reg=9988-20").json()["state"] == "queued"
+    assert (
+        client.get("/api/catalogue", params={"q": "тестовий запит"}).json()[0][
+            "priority"
+        ]
+        == 3
+    )
+    assert client.post("/api/prioritize?reg=9988-20").json()["state"] == "queued"
+    with connect() as db:
+        assert (
+            db.execute("select count(*) n from queue where reg='9988-20'").fetchone()[
+                "n"
+            ]
+            == 1
+        )

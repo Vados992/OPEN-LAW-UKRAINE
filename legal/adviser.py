@@ -229,6 +229,8 @@ def answer(q, reg=""):
     t = set(terms(q))
     body = [x for x in lines if not x.startswith("Стаття ")]
     quote = max(body or lines or [first["content"]], key=lambda x: len(t & set(lex(x))))
+    if len(first["content"]) <= 850:
+        quote = first["content"]
     return {
         **out,
         "mode": "extract",

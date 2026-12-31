@@ -10,6 +10,7 @@ from .indexer import source, reg_ok
 from .adviser import answer, retrieve
 from .parliament import MON
 from .worker import enqueue
+from .catalog import router
 
 
 @asynccontextmanager
@@ -19,6 +20,7 @@ async def startup(app):
 
 
 app = FastAPI(title="Open Law Ukraine", version="4.0.0-rc1", lifespan=startup)
+app.include_router(router)
 slots = threading.BoundedSemaphore(3)
 
 

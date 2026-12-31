@@ -65,3 +65,9 @@ docker compose exec -T db pg_restore -l < ../olu-backup/olu.dump | head
 For a rehearsal, restore with pg_restore --exit-on-error --no-owner into a new empty database, copy state into the isolated installation, and bring it up offline. Never use down -v on an installation containing user data.
 
 Before public access replace local role keys with individual identities and MFA, separate migration and application database permissions, add TLS, size and rate limits, privacy retention rules for reports, monitoring for scheduler age, protected audit replication, independent security and legal review, backup drills and load testing. Review licenses and pin images and packages to tested digests. The bundled Compose configuration is intended for a private pilot.
+
+## Local inference validation
+
+Run `docker compose exec -T web python -m legal.model_check` after the model pull succeeds. A manual GitHub Actions dispatch or a push containing [check-model] in the commit message also tests the actual model against three public examples, without sending user data. The diagnostic invokes the model directly on the fixed public records and prints candidate outputs for expert review. It does not publish explanations, change the register or lift the archive guard in the citizen-facing route. A pass requires at least one quote-validated output. Review every abstention and compare the reasoning to the source before deployment.
+
+Readers can search records discovered in the broader register and request faster ingestion. Only identifiers already in the official catalogue may be prioritized without a staff credential. The priority queue is bounded and source cooldowns still apply.

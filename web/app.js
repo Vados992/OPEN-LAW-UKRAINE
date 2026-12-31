@@ -53,6 +53,10 @@ async function route(){
   searchPage(page,q)
   const rows=await api((page=='bills'?'records':page)+'?q='+enc(q)+'&offset='+offset)
   if(page=='acts')put(rows.map(r=>`<article><small>${e(r.reg)} · Редакція ${day(r.edition)} · ${r.active&&r.searchable?'в індексі':'архів або інший статус'}</small><h3><a href="${doclink(r)}">${e(r.title)}</a></h3>${follow(r.reg)}</article>`).join('')+next(40,rows.length===40)||nothing)
+  if(page==='acts'&&q.trim().length>=2&&!offset){
+   const pending=await api('catalogue?q='+enc(q))
+   if(id===run&&pending.length)content.insertAdjacentHTML('beforeend','<h2>Ще без завантаженого тексту</h2><p>Загальний каталог ВРУ. Ці документи ще не використовуються у відповідях.</p>'+pending.map(r=>`<article><small>${e(r.reg)} · ${r.problem?'Очікує повторної спроби':'Джерело доступне за посиланням'}</small><h3>${e(r.title)}</h3><div class="line">${makeLink(r.link,'Відкрити у ВРУ')} ${r.available?`<button data-request="${e(r.reg)}" class="alt">Прискорити завантаження</button>`:''}</div></article>`).join(''))
+  }
   if(page=='bills')put('<p>Фіксуємо етапи та ініціаторів із карток ВРУ. Фракція учасника голосування не встановлює авторство. Подія підписання не підтверджує особу підписанта без документа.</p>'+(rows.map(({data:r})=>`<details><summary><small>${e(r.registered)} · ${e(r.number||r.kind)} · ${e(r.stage)}</small><br>${e(r.title)}</summary>${Object.entries(r.fields||{}).map(([k,v])=>`<p><b>${e(k)}</b><br>${e(v)}</p>`).join('')}${(r.timeline||[]).map(x=>'<p>'+e(x)+'</p>').join('')}${(r.files||[]).map(f=>makeLink(f.url,f.title)+'<br>').join('')}<div class="line">${makeLink(r.url,'Картка ВРУ')}${follow(r.key)}<a href="#votes?q=${enc(r.number||'')}">Знайти голосування</a></div></details>`).join('')||nothing)+next(60,rows.length===60))
   if(page=='votes')put('<p>Оберіть голосування для перевірки поіменних результатів. Голос за документ у цілому не є окремим голосом за кожне положення.</p>'+(rows.map(r=>`<article><small>${e(r.voted)}</small><h3>${e(r.question)}</h3><div class="line">${Object.entries(r.totals).map(([k,v])=>`<span class="tag">${choices[k]} ${v}</span>`).join('')}<button data-vote="${e(r.key)}">Поіменно</button>${makeLink(r.url,'Протокол')}</div><div class="list"></div></article>`).join('')||nothing)+next(60,rows.length===60))
   return
@@ -79,6 +83,10 @@ const choices={for:'За',against:'Проти',abstain:'Утримались',no
 document.addEventListener('click',async ev=>{
  const b=ev.target.closest('button');if(!b)return
  const d=b.dataset
+ if(d.request){
+  b.disabled=true
+  try{const r=await api('prioritize?reg='+enc(d.request),{});b.textContent=r.state=='indexed'?'Уже завантажено':'У черзі на перевірку'}catch(x){b.textContent=x.message;b.disabled=false}
+ }
  if(d.example){$('#question').value=d.example;$('#hero form').requestSubmit()}
  if(d.watch){
   watch=watch.includes(d.watch)?watch.filter(k=>k!==d.watch):[...watch,d.watch]
