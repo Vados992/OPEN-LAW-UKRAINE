@@ -38,3 +38,19 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[check-model]'))
         timeout-minutes: 12
         run: bash ops/check-inference.sh
+  windows-launcher:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Windows launcher and secret preservation without installing software
+        shell: cmd
+        run: |
+          call Start-Windows.cmd --check
+          if errorlevel 1 exit /b 1
+          copy /y .env .first-run >nul
+          call Start-Windows.cmd --check
+          if errorlevel 1 exit /b 1
+          fc /b .first-run .env >nul
+          if errorlevel 1 exit /b 1
+          del .first-run .env
