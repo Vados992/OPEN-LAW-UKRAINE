@@ -89,16 +89,16 @@ def enqueue(db, regs, priority):
     with db.cursor() as c:
         c.executemany(
             """insert into queue(reg,priority) select %s,%s where not exists(
-             select 1 from acts where reg=%s and active and (origin='bulk' or %s>=5))
+             select 1 from acts where reg=%s and active and (origin='bulk' or %s>=5 or (%s=2 and checked>now()-interval '24 hours')))
              on conflict(reg) do update set priority=least(queue.priority,excluded.priority)""",
-            [(r, priority, r, priority) for r in regs if reg_ok(r)],
+            [(r, priority, r, priority, priority) for r in regs if reg_ok(r)],
         )
 
 
 def catalog_page(db, doc, page):
     count = int(re.search(r"<h1>Всі документи.*?\[(\d+)\]", doc)[1])
     items = {
-        unquote(k): tidy(v)
+        unquote(k).lower(): tidy(v)
         for k, v in re.findall(r'<li><a href="/go/([^"]+)">(.*?)</a>', doc, re.S)
     }
     if not items or len(items) < min(1000, count - 1000 * (page - 1)):
@@ -131,32 +131,46 @@ def catalogue():
 
 
 def recent():
-    items = decode(request("laws/main/r.txt")).strip().split()
+    items = decode(request("laws/main/r.txt")).lower().strip().split()
     if not items or not all(map(reg_ok, items)):
         raise ValueError("register format")
     with connect() as db:
         enqueue(db, items, 2)
+        record(db, "recent", dict(entries=len(items), unique=len(set(items))))
 
 
 def fetch_one():
     with connect() as db:
-        job = db.execute(
-            "select reg from queue where retry<=now() order by priority,retry limit 1"
-        ).fetchone()
+        # Reserve one slot in four for older unprocessed catalogue entries.
+        counter = read(db, "queue_turn").get("counter", 0)
+        record(db, "queue_turn", {"counter": (counter + 1) % 4})
+        job = None
+        if counter == 3:
+            job = db.execute(
+                "select reg from queue where retry<=now() and priority>=5 order by retry limit 1"
+            ).fetchone()
+        if job is None:
+            job = db.execute(
+                "select reg from queue where retry<=now() order by priority,retry limit 1"
+            ).fetchone()
         if not job:
             return
     r = job["reg"]
     key = quote(r, safe="/")
     try:
         card = json.loads(request(f"laws/card/{key}.json"))
-        if card["nreg"] != r:
+        if card["nreg"].lower() != r:
             raise ValueError("identity")
+        card["nreg"] = r
         raw = request(f"laws/show/{key}.txt")
         with connect() as db:
             db.execute("select pg_advisory_xact_lock(30553)")
             staging(db)
             apply(db, card, card["datred"], raw, origin="api")
             flush(db)
+            db.execute(
+                "update acts set checked=now() where reg=%s and origin='api'", (r,)
+            )
             db.execute("delete from queue where reg=%s", (r,))
     except Cooldown:
         raise
@@ -173,8 +187,12 @@ def fetch_one():
 def vote_list():
     doc = decode(request("work/main/voting", True))
     keys = list(dict.fromkeys(re.findall(r"/work/vote/(vot-\d+_skl\d+)", doc)))
-    if not keys:
-        raise ValueError("no votes")
+    schedule_votes(keys)
+
+
+def schedule_votes(keys):
+    if not keys or not all(re.fullmatch(r"vot-\d+_skl\d+", k) for k in keys):
+        raise ValueError("invalid vote list")
     with connect() as db, db.cursor() as c:
         c.executemany(
             """insert into vote_queue(key) select %s where not exists(select 1 from votes where key=%s
@@ -197,6 +215,7 @@ def vote_one():
     v = ballot(decode(request("work/vote/" + x["key"], True)), x["key"])
     with connect() as db:
         save_vote(db, v)
+        db.execute("update votes set updated=now() where key=%s", (x["key"],))
         db.execute("delete from vote_queue where key=%s", (x["key"],))
 
 
@@ -206,6 +225,10 @@ def bootstrap():
     ingest(ROOT / "seed", seed=True)
     with connect() as db:
         archive(db)
+        if not read(db, "vote_seed"):
+            initial = json.loads((ROOT / "seed/vote-list.json").read_text())
+            schedule_votes(initial.pop("keys"))
+            record(db, "vote_seed", initial)
 
 
 JOBS = {

@@ -235,3 +235,46 @@ def test_prioritize_only_listed_documents(client):
             ]
             == 1
         )
+
+
+def test_recent_uses_case_insensitive_official_ids(client, monkeypatch):
+    monkeypatch.setattr(
+        worker, "request", lambda path: "398/22-РГ\n448/96-ВР\n448/96-вр\n".encode()
+    )
+    worker.recent()
+    with connect() as db:
+        assert read(db, "recent") == dict(entries=3, unique=2)
+        assert (
+            db.execute("select priority from queue where reg='448/96-вр'").fetchone()[
+                "priority"
+            ]
+            == 2
+        )
+
+
+def test_signature_source_line(client):
+    d = client.get("/api/document", params={"reg": "504/96-вр"}).json()
+    assert len(d["signatures"]) == 1 and "Л.КУЧМА" in d["signatures"][0]
+    assert (
+        client.get("/api/document", params={"reg": "254к/96-вр"}).json()["signatures"]
+        == []
+    )
+
+
+def test_reissue_same_text_new_edition(client):
+    reg = "555-91"
+    card = dict(nreg=reg, nazva="Зразок дати", status=5)
+    raw = ("Стаття 1. " + ("приклад " * 20)).encode()
+    for day, changed in [(20200101, True), (20210101, True), (20210101, False)]:
+        with connect() as db:
+            staging(db)
+            assert apply(db, card, day, raw, origin="api") == changed
+            flush(db)
+    d = client.get("/api/document", params={"reg": reg}).json()
+    assert len(d["versions"]) == 2 and d["edition"]["edition"] == "20210101"
+
+
+def test_archived_roll_call_discovery(client):
+    assert client.get("/api/status").json()["pending_votes"] == 50
+    with pytest.raises(ValueError):
+        worker.schedule_votes(["https://invalid.invalid/"])

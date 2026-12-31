@@ -6,7 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from .db import ROOT, connect, init, event, audit
-from .indexer import source, reg_ok
+from .indexer import source, reg_ok, signature_lines
 from .adviser import answer, retrieve
 from .parliament import MON
 from .worker import enqueue
@@ -134,6 +134,7 @@ def document(reg: str, sha: str = "", offset: int = Query(0, ge=0), article: str
             row["link"] = source(reg, chosen["edition"], row["anchor"])
         return dict(
             act=a,
+            signatures=signature_lines(db, reg, sha),
             edition=chosen,
             versions=versions,
             rows=rows[:30],

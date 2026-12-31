@@ -32,13 +32,9 @@ jobs:
           done
           docker compose logs --tail 40 worker web
           exit 1
+      - if: always()
+        run: docker compose --profile ai down -v || true
       - name: Run real local model against public legal extracts
         if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[check-model]'))
         timeout-minutes: 12
-        run: |
-          docker compose --profile ai up -d ollama load-model
-          docker compose --profile ai wait load-model
-          docker compose --profile ai exec -T ollama ollama list
-          docker compose exec -T -e OLLAMA_URL=http://ollama:11434 web python -m legal.model_check
-      - if: always()
-        run: docker compose --profile ai down -v || true
+        run: bash ops/check-inference.sh

@@ -114,7 +114,7 @@ def apply(db, card, day, raw, origin="bulk", known=None):
         if known is not None
         else db.execute("select * from acts where reg=%s", (reg,)).fetchone()
     )
-    if origin == "api" and old and old["origin"] == "bulk":
+    if origin == "api" and old and old["origin"] == "bulk" and old["active"]:
         return False
     if (
         old
@@ -127,6 +127,20 @@ def apply(db, card, day, raw, origin="bulk", known=None):
         and old["meta"] == card
     ):
         return False
+    # Retain previously observed date metadata if identical bytes are reissued.
+    existing = db.execute(
+        "select edition from versions where reg=%s and sha=%s", (reg, sha)
+    ).fetchone()
+    if existing and existing["edition"] != day:
+        sha = hashlib.sha256(day.encode("ascii") + b"\x00" + raw).hexdigest()
+        if (
+            old
+            and old["current_sha"] == sha
+            and old["active"]
+            and old["meta"] == card
+            and old["origin"] == origin
+        ):
+            return False
     url = source(reg, day)
     db.execute(
         """insert into acts(reg,title,number,source_id,status,origin,edition,current_sha,meta,searchable)
@@ -184,6 +198,15 @@ def apply(db, card, day, raw, origin="bulk", known=None):
             day=day,
             previous=old["current_sha"],
             digest=sha,
+        )
+    elif old and old["status"] != card.get("status"):
+        event(
+            db,
+            "status",
+            reg,
+            title=title,
+            previous=old["status"],
+            status=card.get("status"),
         )
     return True
 
@@ -292,3 +315,22 @@ if __name__ == "__main__":
 
     init()
     ingest(sys.argv[1] if len(sys.argv) > 1 else STATE / "bulk")
+
+# These are printed attribution lines. The service never infers an individual
+# from an office-holder directory or labels a printed name a verified e-signature.
+PRINTED_NAME = re.compile(
+    r"^(?:В\.\s*о\.\s*)?(?:Президент України|Голова Верховної Ради України|Прем['’ʼ]єр-міністр України|Голова Верховної Ради Української РСР)\s+(?:[А-ЯІЇЄҐ]\.\s*){1,2}[А-ЯІЇЄҐ][А-ЯІЇЄҐа-яіїєґ’'ʼ-]{2,}(?=\s|$)"
+)
+
+
+def signature_lines(db, reg, sha):
+    tail = db.execute(
+        """select content from sections where reg=%s and sha=%s order by seq desc limit 10""",
+        (reg, sha),
+    ).fetchall()
+    result = []
+    for row in reversed(tail):
+        for line in row["content"].splitlines():
+            if PRINTED_NAME.match(line) and len(line) < 320:
+                result.append(line)
+    return result
