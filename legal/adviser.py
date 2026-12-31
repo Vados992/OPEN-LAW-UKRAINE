@@ -158,6 +158,32 @@ def excerpt(text):
     return text[: max(cuts)] if cuts else ""
 
 
+# Require explicit legal limits to survive paraphrasing. False negatives
+# deliberately fall back to source text. This cannot prove legal equivalence.
+LIMITS = (
+    r"у порядку, встановленому законом",
+    r"що визначають права і обов['’]язки громадян",
+    r"не менш(?:е)? (?:як|ніж)",
+    r"не більш(?:е)? (?:як|ніж)",
+    r"за винятком",
+    r"за умови",
+    r"крім випадків",
+    r"під час дії воєнного стану",
+    r"на період дії воєнного стану",
+    r"якщо інше не передбачено",
+    r"за відпрацьований робочий рік",
+)
+
+
+def preserves_limits(quote, summary):
+    source_text = " ".join(quote.lower().split())
+    answer_text = " ".join(summary.lower().split())
+    for condition in LIMITS:
+        if re.search(condition, source_text) and not re.search(condition, answer_text):
+            return False
+    return True
+
+
 def model(q, rows):
     url = os.getenv("OLLAMA_URL")
     if not url or url == "disabled":
@@ -194,6 +220,8 @@ def model(q, rows):
         summary,
         re.I,
     ):
+        return
+    if not preserves_limits(quote, summary):
         return
     if set(re.findall(r"\d+", summary)) - set(re.findall(r"\d+", quote)):
         return

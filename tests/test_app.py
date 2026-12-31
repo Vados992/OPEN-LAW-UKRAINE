@@ -282,3 +282,19 @@ def test_model_input_boundary():
     one = "Перший завершений фрагмент містить пояснення, умови та обмеження."
     assert adviser.excerpt(one + " " + ("слово " * 300)) == one
     assert adviser.excerpt("незавершений " * 300) == ""
+
+
+def test_no_overbroad_summary(client):
+    q = "Стаття 57 Конституції"
+    source = adviser.retrieve(q)[0]["content"]
+    incomplete = (
+        "Закони та нормативно-правові акти, що не доведені населенню, є нечинними."
+    )
+    assert not adviser.preserves_limits(source, incomplete)
+    assert adviser.preserves_limits(source, source)
+    assert not adviser.preserves_limits(
+        "Виплата не менш як 24 одиниці", "Виплата 24 одиниці"
+    )
+    assert not adviser.preserves_limits(
+        "Дозволено за винятком обмежених випадків", "Дозволено"
+    )
