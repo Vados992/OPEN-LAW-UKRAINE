@@ -1,0 +1,178 @@
+{
+  "S11": {
+    "url": "https://itd.rada.gov.ua/billinfo/Bills/CardByRn?conv=9&regNum=8313",
+    "sha256": "83c08dffb8ec06b15e1f6dce7b22bd67a1f0b3c70d2e47791f047d34efcf9080"
+  },
+  "S31": {
+    "url": "https://itd.rada.gov.ua/billinfo/Bills/CardByRn?conv=9&regNum=14000",
+    "sha256": "ac92ef770bc7f43bb5d8b2ea0d26f4eee44a2058f0cf62ee85613c1e12a6146d"
+  },
+  "S32": {
+    "url": "https://itd.rada.gov.ua/billinfo/Bills/CardByRn?conv=9&regNum=14208",
+    "sha256": "0e13f40fd0f4329eb249352021aa60f2791b8cd89947c0c787790ec6cd74bde4"
+  },
+  "S12": {
+    "url": "https://meeting.rada.gov.ua/work/vote/vot-25565_skl9",
+    "sha256": "29c31813d58f89c47a25236a60a25ba0264f7f538ed7949902f916076d0c4f21"
+  },
+  "S33": {
+    "url": "https://meeting.rada.gov.ua/work/vote/vot-33428_skl9",
+    "sha256": "4bc2053e4f1e0920fa65a8461d97fcd7a882ed309b6bd22edca559bbc8683728"
+  },
+  "S14": {
+    "url": "https://meeting.rada.gov.ua/work/vote/en/voting/8313_skl9/ed20231122",
+    "sha256": "82ece7e6614cc1efa7fedf99848f68239556cb2533f46cc17ef574adede58dda"
+  },
+  "S34": {
+    "url": "https://meeting.rada.gov.ua/work/vote/voting/14208_skl9/ed20251203",
+    "sha256": "db28182721c1751dfe1850e53817435431dcddf611d6f070b2c65b874bd972f2"
+  },
+  "S35": {
+    "url": "https://meeting.rada.gov.ua/work/vote/voting/14000_skl9/ed20251203",
+    "sha256": "2c8ff633e80a0bab5a6250982fc160ade55c520ea0272aee04441da183796905"
+  },
+  "S26": {
+    "url": "https://reglament.rada.gov.ua/news/dijaln_komit/rishennya_Kom/76013.html",
+    "sha256": "2fe284e4acf5ce208deb6e62c6fb7d4c8d4fdccaa326e62bd3fafc8f0e0f1e7e"
+  },
+  "S27": {
+    "url": "https://reglament.rada.gov.ua/news/dijaln_komit/rishennya_Kom/76466.html",
+    "sha256": "024e6fa9044faca2844ac35dcedaf231868499c8bbdc36e5b11b6f9206844a67"
+  },
+  "V25559": {
+    "url": "https://meeting.rada.gov.ua/work/vote/vot-25559_skl9",
+    "sha256": "e8f4087cca7f5a60f7bd4c2c51d94c43887b1942b52bbc8f19fa57a7e6ad360f"
+  },
+  "V25560": {
+    "url": "https://meeting.rada.gov.ua/work/vote/vot-25560_skl9",
+    "sha256": "72fec56fd32ea75ee906329168e902d8b0d6ed24260a6b25e36a3461be1cb1e7"
+  },
+  "V25561": {
+    "url": "https://meeting.rada.gov.ua/work/vote/vot-25561_skl9",
+    "sha256": "ef460e1506cbae5d0b7a0bc70993c0ad3bcc5af564c70edc6df1b956c88d55f3"
+  },
+  "V25562": {
+    "url": "https://meeting.rada.gov.ua/work/vote/vot-25562_skl9",
+    "sha256": "b645c9039e74f63235f94bc54630bca7420421d570103041646f67824f2694a0"
+  },
+  "V25563": {
+    "url": "https://meeting.rada.gov.ua/work/vote/vot-25563_skl9",
+    "sha256": "26b741c5f9daa4e0ee600ffa604418f3bd521ae26461464c781257c85ce6b81b"
+  },
+  "V25564": {
+    "url": "https://meeting.rada.gov.ua/work/vote/vot-25564_skl9",
+    "sha256": "0cb6a2a443d93b471de486bae713a950b79999c209c9ef8671055d8209c37ba0"
+  },
+  "V33424": {
+    "url": "https://meeting.rada.gov.ua/work/vote/vot-33424_skl9",
+    "sha256": "2063b9dd2ea9de7c21cad2a469c871391e14b2a2e28e1356febe22938b0a7398"
+  },
+  "V33427": {
+    "url": "https://meeting.rada.gov.ua/work/vote/vot-33427_skl9",
+    "sha256": "7ca0bf144ffac4cad5be80e2abf989048695d2901a05a98d172a7c8eec880271"
+  },
+  "C3494-20": {
+    "url": "https://data.rada.gov.ua/laws/card/3494-20.json",
+    "sha256": "826569eb9ae33248ae95017ba9e7c93e3ad6ba9f46034705d21cc8d49921ab88"
+  },
+  "T3494-20": {
+    "url": "https://data.rada.gov.ua/laws/show/3494-20.txt",
+    "sha256": "aeb6fc138ef5b23e00ab06e67a539e641c49e919de7a5319bdeb43db70dfc70d"
+  },
+  "C4696-20": {
+    "url": "https://data.rada.gov.ua/laws/card/4696-20.json",
+    "sha256": "0d21ee0d67426d67c5b4d20bbd449db565f1135c6955841d9ed355f053c48435"
+  },
+  "T4696-20": {
+    "url": "https://data.rada.gov.ua/laws/show/4696-20.txt",
+    "sha256": "f2de8127398dff2f706184460174a10072f3e9cc340163b8ee6c78ceb37be6c4"
+  },
+  "C4695-20": {
+    "url": "https://data.rada.gov.ua/laws/card/4695-20.json",
+    "sha256": "8dea3ccb180078077d0da551dde139f37e4413ec2b6f66e656eaa963fcfdd0c8"
+  },
+  "T4695-20": {
+    "url": "https://data.rada.gov.ua/ogd/zak/perv/text/texts.zip",
+    "sha256": "2ec3e4ccc1411250bad8d2894b61829b2f9b3722bc340e8c87b940af10c306fd"
+  },
+  "F1952682": {
+    "url": "https://itd.rada.gov.ua/billinfo/Bills/pubFile/1952682",
+    "sha256": "744b101938d538fe3dc94f857bd1878f407c40ae53aeea69e359aa70ccf1c1ea"
+  },
+  "F1991380": {
+    "url": "https://itd.rada.gov.ua/billinfo/Bills/pubFile/1991380",
+    "sha256": "34b36c9f0291489490fac18072a602e52f796b1d721dd73922380d2e173c45a5"
+  },
+  "F1994120": {
+    "url": "https://itd.rada.gov.ua/billinfo/Bills/pubFile/1994120",
+    "sha256": "f05d2288c8eb12ba8ccf8e2480251a37aeb9eba1a9bac30648f1ee4e8a2e4db1"
+  },
+  "F2098806": {
+    "url": "https://itd.rada.gov.ua/billinfo/Bills/pubFile/2098806",
+    "sha256": "80d72846a22994280e55b407e30b5de503ad3d58a841faf2f69dcc20cfb44123"
+  },
+  "plenary_vote_results": {
+    "url": "https://data.rada.gov.ua/ogd/zal/ppz/skl9/plenary_vote_results-skl9.zip",
+    "sha256": "32c5b2fcf0f29e9795d7884116c54c0f12b66a81c08ee56c1edc06eef38bd68a"
+  },
+  "plenary_agenda": {
+    "url": "https://data.rada.gov.ua/ogd/zal/ppz/skl9/plenary_agenda-skl9-csv.zip",
+    "sha256": "fffc57af574e2e4820674767dcbb7230c2482222666ebb1861e91b330e851ef9"
+  },
+  "plenary_event_question": {
+    "url": "https://data.rada.gov.ua/ogd/zal/ppz/skl9/plenary_event_question-skl9.zip",
+    "sha256": "2010e5106dc81a34581341a20b2fab481e063451e779ec292755effeec3c903e"
+  },
+  "plenary_deputies": {
+    "url": "https://data.rada.gov.ua/ogd/zal/ppz/skl9/plenary_deputies-skl9.csv",
+    "sha256": "b564744db35ae1f074fce9259b5ebbea4b4f60da19120883234c58c908e82550"
+  },
+  "plenary_fractions": {
+    "url": "https://data.rada.gov.ua/ogd/zal/ppz/skl9/plenary_fractions-skl9.csv",
+    "sha256": "376be5922f3913fcef2c56958e55b053f2c090c903bbb8224695bbb6c4d3f78c"
+  },
+  "S17": {
+    "url": "https://data.rada.gov.ua/ogd/zal/mps/mps-trans_fr.csv",
+    "sha256": "7b85001b1e18e0b0b6b6f2254adfd951ecb9dd5f554c07b99f6b10f9e0d69da6"
+  },
+  "S09": {
+    "url": "https://data.rada.gov.ua/ogd/zpr/skl9/bills_initiators-skl9.csv",
+    "sha256": "560d12ecb4a09a266748979dd2c972761f8526493ea23521b5dedbd3fcbaf5db"
+  },
+  "S07": {
+    "url": "https://data.rada.gov.ua/ogd/zak/laws/data/csv/doc-update.zip",
+    "sha256": "1d35919c8518ac3c6b5cf8d786439e56d8cfd1336414c72ef2b3d2f9bf6a4268"
+  },
+  "S08": {
+    "url": "https://data.rada.gov.ua/ogd/zak/laws/data/csv/public.zip",
+    "sha256": "3ebe1adab142cde4c73c72ddba1f2254f763af97475fc0f865d118207e4c2ec8"
+  },
+  "bills": {
+    "url": "https://data.rada.gov.ua/ogd/zpr/skl9/billinfo-skl9.zip",
+    "sha256": "1c1027db84e2e081dbdf1be032014cc8c5cd4f9e5843e88848878a7ead01708c"
+  },
+  "members": {
+    "url": "https://data.rada.gov.ua/ogd/mps/skl9/mps09-data.csv",
+    "sha256": "45a377577de80e243d03691bdcd547854c475b67ce96bae5db984798ff72d6b6"
+  },
+  "actmap": {
+    "url": "https://data.rada.gov.ua/ogd/zpr/skl9/bills_acts-skl9.csv",
+    "sha256": "14d0d0dad4a64ec12456bff3f6c276ff114f268d342693a1661cd0fbb265ab62"
+  },
+  "S02": {
+    "url": "https://ccu.gov.ua/publikaciya/verhovna-rada-ukrayiny-statti-75-101",
+    "sha256": "eebf6b18c21f7e580da2700ae1fea289cb5350ce5184d0c6fa6bf9b7e7a75cc8"
+  },
+  "S03": {
+    "url": "https://www.rada.gov.ua/print/256156.html",
+    "sha256": "c54eab7799322fd20267ef541d4578040d7487f3c4474fe637bd965e6a3eea01"
+  },
+  "S15": {
+    "url": "https://dsp.gov.ua/u-priamomu-efiri-suspilnoho-pro-novi-pravyla-nadannia-vidpustok/",
+    "sha256": "769fd2d58aebcf1307294146e581147e379ea051e04abe8dbd56b153024dfc9c"
+  },
+  "S16": {
+    "url": "https://dp.dsp.gov.ua/novyny/zapytannia-vidpovid/",
+    "sha256": "0b9049ea59f5cf3401504831b97181c3201661e8ac54805104d9ae4f07b7ce44"
+  }
+}

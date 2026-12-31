@@ -35,6 +35,7 @@ services:
       <<: *db
       OLU_EDITOR_TOKEN: ${OLU_EDITOR_TOKEN:-}
       OLU_REVIEWER_TOKEN: ${OLU_REVIEWER_TOKEN:-}
+      OLU_SANDBOX_TOKEN: ${OLU_SANDBOX_TOKEN:-}
       OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
       OLU_MODEL: ${OLU_MODEL:-qwen2.5:3b}
     healthcheck:

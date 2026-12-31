@@ -5,7 +5,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:16
@@ -22,12 +22,17 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt pytest
       - run: node --check web/app.js
+      - run: node --check web/parliament.js
+      - run: python -m legal.bundles
       - run: python -m pytest -q tests
       - run: cd pilot && python -m unittest discover -s tests
       - run: |
           ./start.sh --offline
-          for i in $(seq 1 50); do
-            if curl -sf http://127.0.0.1:8000/health | grep -Eq '"indexed": *true'; then exit 0; fi
+          for i in $(seq 1 220); do
+            if curl -sf http://127.0.0.1:8000/health | grep -Eq '"ready": *true'; then
+              docker compose exec -T web python -m legal.preflight
+              exit 0
+            fi
             sleep 3
           done
           docker compose logs --tail 40 worker web

@@ -231,7 +231,7 @@ def meta(path, member):
         return json.loads(z.read(member))
 
 
-def ingest(path, seed=False):
+def ingest(path, seed=False, packaged=False):
     path = Path(path)
     cards = meta(path / "cards.zip", "cards.json")
     index = meta(path / "info.zip", "texts.json")
@@ -250,6 +250,8 @@ def ingest(path, seed=False):
             r["reg"]: r
             for r in db.execute("select * from acts where current_sha is not null")
         }
+        if packaged and any(r["origin"] == "bulk" for r in known.values()):
+            return {}
         if seed and known:
             return {}
         files = set(archive.namelist())
@@ -275,13 +277,18 @@ def ingest(path, seed=False):
             ):
                 raise ValueError("file and passport mismatch")
             regs.append(row["nreg"])
+            if packaged and known.get(row["nreg"], {}).get("origin") in (
+                "api",
+                "snapshot",
+            ):
+                continue
             processed += int(
                 apply(
                     db,
                     card,
                     row["datred"],
                     archive.read(n),
-                    origin="seed" if seed else "bulk",
+                    origin="seed" if seed or packaged else "bulk",
                     known=known,
                 )
             )
@@ -303,7 +310,7 @@ def ingest(path, seed=False):
                 for k in ["info.zip", "cards.zip", "laws.zip"]
             },
         )
-        record(db, "seed" if seed else "bulk", info)
+        record(db, "seed" if seed or packaged else "bulk", info)
         print(
             {k: v if k != "unmapped" else len(v) for k, v in info.items()}, flush=True
         )

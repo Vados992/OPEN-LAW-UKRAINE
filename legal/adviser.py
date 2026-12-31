@@ -113,7 +113,7 @@ def retrieve(q, reg="", limit=5):
             continue
         row.update(
             link=source(row["reg"], row["edition"], row["anchor"]),
-            stale=row["origin"] == "seed"
+            stale=row["origin"] in ("seed", "snapshot")
             or (datetime.now(timezone.utc) - row.pop("seen")).total_seconds() > 172800,
         )
         if not (reg and article):
@@ -221,7 +221,9 @@ def model(q, rows):
         re.I,
     ):
         return
-    if not preserves_limits(quote, summary):
+    if not preserves_limits(quote, summary) or explicit_exception_lost(
+        rows[0]["content"], summary
+    ):
         return
     if set(re.findall(r"\d+", summary)) - set(re.findall(r"\d+", quote)):
         return
@@ -278,3 +280,17 @@ def answer(q, reg=""):
         "citation": 1,
         "quote": quote,
     }
+
+
+def explicit_exception_lost(text, summary):
+    """Conservative editorial screen. Completeness still requires reviewer judgement."""
+    markers = (
+        "за винятком",
+        "за умови",
+        "крім випадків",
+        "якщо інше не передбачено",
+        "за згодою",
+        "під час дії воєнного стану",
+    )
+    normalized, proposed = (" ".join(s.casefold().split()) for s in (text, summary))
+    return any(m in normalized and m not in proposed for m in markers)

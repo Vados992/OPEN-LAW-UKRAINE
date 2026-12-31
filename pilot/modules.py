@@ -2,7 +2,10 @@
 from decimal import Decimal as D, ROUND_HALF_UP
 import re, json, hashlib
 from collections import Counter
-import sources
+if __package__:
+    from . import sources
+else:
+    import sources
 
 def digest(obj):
     return hashlib.sha256(json.dumps(obj,sort_keys=True,ensure_ascii=False).encode()).hexdigest()

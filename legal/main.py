@@ -1,16 +1,18 @@
 from contextlib import asynccontextmanager
 import os, secrets, difflib, threading
 from uuid import uuid4, UUID
+from datetime import date, datetime
 from fastapi import FastAPI, HTTPException, Header, Query, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from .db import ROOT, connect, init, event, audit
 from .indexer import source, reg_ok, signature_lines
-from .adviser import answer, retrieve
+from .adviser import answer, retrieve, explicit_exception_lost
 from .parliament import MON
 from .worker import enqueue
 from .catalog import router
+from . import paths, civic, exports
 
 
 @asynccontextmanager
@@ -19,8 +21,11 @@ async def startup(app):
     yield
 
 
-app = FastAPI(title="Open Law Ukraine", version="4.0.0-rc1", lifespan=startup)
+app = FastAPI(title="Open Law Ukraine", version="4.0.0-rc2", lifespan=startup)
 app.include_router(router)
+app.include_router(paths.router)
+app.include_router(civic.router)
+app.include_router(exports.router)
 slots = threading.BoundedSemaphore(3)
 
 
@@ -30,7 +35,10 @@ async def guard(req: Request, call_next):
     resp.headers["X-Content-Type-Options"] = "nosniff"
     resp.headers["Referrer-Policy"] = "no-referrer"
     resp.headers["X-Frame-Options"] = "DENY"
-    if req.url.path.startswith("/api/"):
+    if (
+        req.url.path.startswith(("/api/", "/v1/"))
+        and "cache-control" not in resp.headers
+    ):
         resp.headers["Cache-Control"] = "no-store"
     if req.url.path == "/monitor":
         resp.headers["Content-Security-Policy"] = (
@@ -66,6 +74,16 @@ def auth(token, roles=("editor", "reviewer")):
 def health():
     with connect() as db:
         return {
+            "ready": db.execute("""select (select count(*)=3 from batch_state where manifest->>'parser'='3')
+                and exists(select from operations where name in ('bulk','shipped_corpus'))
+                and exists(select from bill_cases where number='8313')
+                and exists(select from floor_votes where event=25565)
+                and exists(select from sections) as ready""").fetchone()["ready"],
+            "worker": db.execute("""select exists(select 1 from pg_locks
+                    where locktype='advisory' and classid=0 and objid=38000 and objsubid=1
+                    and database=(select oid from pg_database where datname=current_database()) and granted) as online""").fetchone()[
+                "online"
+            ],
             "database": db.execute("select 1 ok").fetchone()["ok"],
             "indexed": db.execute("select exists(select from sections) yes").fetchone()[
                 "yes"
@@ -174,9 +192,49 @@ def ask(x: Question):
     if not slots.acquire(False):
         raise HTTPException(429, "Спробуйте пізніше")
     try:
+        if not x.reg and (r := paths.parliamentary_answer(x.q)):
+            return r
         return answer(x.q, x.reg)
     finally:
         slots.release()
+
+
+class TimedQuestion(Question):
+    as_of: date | None = None
+    known_at: datetime | None = None
+    locale: str = "uk"
+    article: str = Field(default="", max_length=24)
+
+
+@app.post("/v1/questions")
+def versioned_ask(x: TimedQuestion):
+    if x.locale not in ("uk", "uk-UA"):
+        raise HTTPException(422, "Пояснення доступні українською")
+    if not (x.as_of or x.known_at or x.article):
+        return ask(x)
+    if not x.reg or not x.article:
+        return dict(
+            mode="clarify",
+            text="Для редакції на дату вкажіть код акта та статтю.",
+            evidence=[],
+        )
+    data = paths.at_date(x.reg, x.as_of, x.known_at, x.article, 0)
+    return dict(
+        mode="review",
+        text="Перевірте редакцію, умови та винятки з юристом.",
+        evidence=[
+            dict(
+                **r,
+                title=data["title"],
+                reg=x.reg,
+                sha=data["sha"],
+                edition=data["edition"],
+            )
+            for r in data["sections"]
+        ],
+        missing_later_edition=data["missing_later_edition"],
+        notice="Витяги з доступної редакції. Індивідуальна застосовність не встановлена.",
+    )
 
 
 @app.get("/api/records")
@@ -255,6 +313,7 @@ def pin(db, p):
     )
 
 
+@app.post("/v1/corrections", status_code=202)
 @app.post("/api/correction")
 def correction(p: Pin):
     k = uuid4()
@@ -266,6 +325,16 @@ def correction(p: Pin):
         )
         audit(db, "reader", "report", k)
     return dict(id=k)
+
+
+@app.get("/v1/corrections/{tracking}")
+def correction_status(tracking: UUID):
+    with connect() as db:
+        return need(
+            db.execute(
+                "select state,opened,closed from reviews where id=%s", (tracking,)
+            ).fetchone()
+        )
 
 
 @app.get("/api/staff")
@@ -292,6 +361,15 @@ def draft(p: Pin, authorization: str = Header("")):
     k = uuid4()
     with connect() as db:
         pin(db, p)
+        excerpt = db.execute(
+            "select content from sections where reg=%s and sha=%s and seq=%s",
+            (p.reg, p.sha, p.seq),
+        ).fetchone()["content"]
+        if explicit_exception_lost(excerpt, p.note):
+            raise HTTPException(
+                422,
+                "У поясненні пропущено застереження або виняток. Перевірте весь фрагмент.",
+            )
         db.execute(
             "insert into approvals(id,reg,sha,seq,explanation,editor) values(%s,%s,%s,%s,%s,%s)",
             (k, p.reg, p.sha, p.seq, p.note, who),
@@ -310,6 +388,7 @@ class Decision(BaseModel):
     reason: str = Field(min_length=4, max_length=1000)
 
 
+@app.post("/v1/staff/reviews")
 @app.post("/api/staff/decision")
 def decide(p: Decision, authorization: str = Header("")):
     who = auth(authorization, ["reviewer"])

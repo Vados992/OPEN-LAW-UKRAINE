@@ -5,8 +5,8 @@ const day=s=>String(s||'').replace(/^(\d{4})(\d\d)(\d\d)$/,'$3.$2.$1')
 const enc=encodeURIComponent
 const makeLink=(url,label)=>/^https:\/\/([a-z0-9-]+\.)*rada\.gov\.ua\//i.test(url)?`<a rel="noopener" target="_blank" href="${e(url)}">${e(label)} ↗</a>`:e(label)
 let run=0, pinned=null, statusData, watch=JSON.parse(localStorage.watch||'[]')
-const titles={ask:'Що каже закон?',acts:'Законодавство України',bills:'Рух законопроєктів',votes:'Поіменні голосування',feed:'Стрічка змін',data:'Охоплення і якість даних',doc:'Текст документа'}
-const examples=['Що гарантує стаття 57 Конституції України?','Яка тривалість щорічної основної відпустки?','Як подати запит на публічну інформацію?']
+const titles={parliament:'Рішення та видатки',case:'Шлях рішення',roll:'Поіменний протокол',member:'Депутат',sources:'Перевірка джерел',requests:'Мої звернення',history:'Редакції та публікації',ask:'Що каже закон?',acts:'Законодавство України',bills:'Рух законопроєктів',votes:'Поіменні голосування',feed:'Стрічка змін',data:'Охоплення і якість даних',doc:'Текст документа'}
+const examples=['Що гарантує стаття 57 Конституції України?','Яка тривалість щорічної основної відпустки?','Як подати запит на публічну інформацію?','Хто голосував за проєкт № 8313?']
 const nothing='<p class="warn">Збігів у завантажених матеріалах немає. Перевірте запит і стан джерел.</p>'
 async function api(url,data){
  const r=await fetch('/api/'+url,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
@@ -37,6 +37,7 @@ async function route(){
  document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.hash=='#'+page))
  hero.innerHTML=`<span class="kicker">Open Law Ukraine / 04</span><h1>${e(titles[page])}</h1>`
  put('<p>Завантаження…</p>')
+ if(['parliament','case','roll','member','sources','requests','history','bills','votes'].includes(page))return parliamentaryPage(page,a,put)
  if(page==='ask'){
   hero.innerHTML+=`<p class="intro">Запитайте українською. Перевірте відповідь за текстом статті та відкрийте першоджерело.</p><form class="panel"><textarea id="question" minlength="3" maxlength="550" required placeholder="Наприклад, скільки триває щорічна основна відпустка?" aria-label="Ваше питання"></textarea><div class="line end"><input id="scope" placeholder="Код акта, якщо відомий" aria-label="Код акта" maxlength="50" value="${e(a.get('reg'))}"><button>Знайти відповідь →</button></div><p class="sub">Не вводьте персональні дані. Запити не записуються в історію.</p></form><div class="line">${examples.map(x=>`<button class="alt" data-example="${e(x)}">${e(x)}</button>`).join('')}</div>`
   put('<article><h3>Як читати відповідь</h3>Кожне джерело відкривається окремо. Перевіряйте дату редакції та обмеження спеціальних законів. Автоматичне пояснення може містити помилки. <a href="#data">Переглянути охоплення →</a></article>')
@@ -44,21 +45,23 @@ async function route(){
     ev.preventDefault();const btn=$('#hero form button');btn.disabled=true;put('<p>Зіставляємо норми та перевіряємо джерела…</p>')
     try{
      const r=await api('ask',{q:$('#question').value,reg:$('#scope').value.trim().toLowerCase()})
+     if(r.mode==='parliament'){
+      put('<article><div class="kicker">Відомості парламенту · IX скликання</div><h3>'+e(r.text)+'</h3><div class="line">'+billA(r.number,'Шлях рішення та ініціатори')+makeLink(r.source,'Картка ВРУ')+'</div><p class="warn">'+e(r.notice)+'</p></article>'+r.ballots.map(v=>'<article><small>'+e(v.voted)+' · '+e(scopes[v.scope])+'</small><h3>'+voteA(v)+'</h3><a href="#roll?id='+enc(v.event)+'&choice=for">За · '+e(v.yes)+' →</a></article>').join(''))
+      return
+     }
      const mode={insufficient:'Недостатньо даних',extract:'Цитата з документа',local_model:'ШІ · неперевірене пояснення',review:'Потрібна перевірка',reviewed:'Перевірено редакцією'}[r.mode]
      put(`<article><div class="kicker">${mode} ${r.citation?'['+r.citation+']':''}</div><h3>${e(r.text)}</h3>${r.quote?'<blockquote>'+e(r.quote)+'</blockquote>':''}<div class="warn">${e(r.notice)}</div></article>`+r.evidence.map(evidence).join(''))
     }catch(x){if(id===run)err(x)}finally{btn.disabled=false}
   };return
  }
- if(['acts','bills','votes'].includes(page)){
+ if(page==='acts'){
   searchPage(page,q)
-  const rows=await api((page=='bills'?'records':page)+'?q='+enc(q)+'&offset='+offset)
-  if(page=='acts')put(rows.map(r=>`<article><small>${e(r.reg)} · Редакція ${day(r.edition)} · ${r.active&&r.searchable?'в індексі':'архів або інший статус'}</small><h3><a href="${doclink(r)}">${e(r.title)}</a></h3>${follow(r.reg)}</article>`).join('')+next(40,rows.length===40)||nothing)
+  const rows=await api(page+'?q='+enc(q)+'&offset='+offset)
+  if(page=='acts')put(rows.map(r=>`<article><small>${e(r.reg)} · Редакція ${day(r.edition)} · ${r.active&&r.searchable?'в індексі':'архів або інший статус'}</small><h3><a href="${doclink(r)}">${e(r.title)}</a></h3>${follow(r.reg)} <a href="#history?reg=${enc(r.reg)}">Історія</a></article>`).join('')+next(40,rows.length===40)||nothing)
   if(page==='acts'&&q.trim().length>=2&&!offset){
    const pending=await api('catalogue?q='+enc(q))
    if(id===run&&pending.length)content.insertAdjacentHTML('beforeend','<h2>Ще без завантаженого тексту</h2><p>Загальний каталог ВРУ. Ці документи ще не використовуються у відповідях.</p>'+pending.map(r=>`<article><small>${e(r.reg)} · ${r.problem?'Очікує повторної спроби':'Джерело доступне за посиланням'}</small><h3>${e(r.title)}</h3><div class="line">${makeLink(r.link,'Відкрити у ВРУ')} ${r.available?`<button data-request="${e(r.reg)}" class="alt">Прискорити завантаження</button>`:''}</div></article>`).join(''))
   }
-  if(page=='bills')put('<p>Фіксуємо етапи та ініціаторів із карток ВРУ. Фракція учасника голосування не встановлює авторство. Подія підписання не підтверджує особу підписанта без документа.</p>'+(rows.map(({data:r})=>`<details><summary><small>${e(r.registered)} · ${e(r.number||r.kind)} · ${e(r.stage)}</small><br>${e(r.title)}</summary>${Object.entries(r.fields||{}).map(([k,v])=>`<p><b>${e(k)}</b><br>${e(v)}</p>`).join('')}${(r.timeline||[]).map(x=>'<p>'+e(x)+'</p>').join('')}${(r.files||[]).map(f=>makeLink(f.url,f.title)+'<br>').join('')}<div class="line">${makeLink(r.url,'Картка ВРУ')}${follow(r.key)}<a href="#votes?q=${enc(r.number||'')}">Знайти голосування</a></div></details>`).join('')||nothing)+next(60,rows.length===60))
-  if(page=='votes')put((statusData?.jobs?.task_vote_list?.last_ok&&!statusData?.jobs?.task_vote_list?.error?'':'<p class="warn">Оновлення списку голосувань не підтверджено. Показано збережені протоколи. Перевірте дату кожного голосування.</p>')+'<p>Оберіть голосування для перевірки поіменних результатів. Голос за документ у цілому не є окремим голосом за кожне положення.</p>'+(rows.map(r=>`<article><small>${e(r.voted)}</small><h3>${e(r.question)}</h3><div class="line">${Object.entries(r.totals).map(([k,v])=>`<span class="tag">${choices[k]} ${v}</span>`).join('')}<button data-vote="${e(r.key)}">Поіменно</button>${makeLink(r.url,'Протокол')}</div><div class="list"></div></article>`).join('')||nothing)+next(60,rows.length===60))
   return
  }
  if(page==='doc'){
@@ -77,10 +80,11 @@ async function route(){
   const rows=await api('changes?ref='+enc(a.get('ref')||''))
   const buttons=`<div class="line"><a href="#feed">Усі записи</a>${watch.map(k=>`<a class="tag" href="#feed?ref=${enc(k)}">${e(k)}</a>`).join('')}</div>`
   if(rows.length&&!a.get('ref')){localStorage.seen=rows[0].id;$('#badge').textContent=''}
-  put(buttons+'<p class="sub">Останні 100 подій у цій базі. Дата фіксації може відрізнятися від дати юридичної дії. Підписки діють у цьому браузері.</p>'+(rows.map(x=>`<article><small>${date(x.recorded)} · ${e(x.kind)} · ${e(x.ref)}</small><h3>${e(x.detail.title||x.ref)}</h3><div class="line">${follow(x.ref)} <a href="${x.kind==='vote'?'#votes':x.ref.startsWith('bill-')||x.kind==='record'?'#bills?q='+enc(x.detail.number||''):doclink({reg:x.ref})}">Відкрити →</a></div></article>`).join('')||nothing));return
+  put(buttons+'<p class="sub">Останні 100 подій у цій базі. Дата фіксації може відрізнятися від дати юридичної дії. Підписки діють у цьому браузері.</p>'+(rows.map(x=>`<article><small>${date(x.recorded)} · ${e(x.kind)} · ${e(x.ref)}</small><h3>${e(x.detail.title||x.ref)}</h3><div class="line">${follow(x.ref)} <a href="${x.ref.startsWith('bill:')?'#case?n='+enc(x.ref.slice(5)):x.kind==='release'?'#sources':x.kind==='vote'?'#votes':x.ref.startsWith('bill-')||x.kind==='record'?'#bills?q='+enc(x.detail.number||''):doclink({reg:x.ref})}">Відкрити →</a></div></article>`).join('')||nothing));return
  }
+ hero.innerHTML+='<a href="#sources">Переглянути реєстр, розбіжності та стан імпорту →</a>'
  const s=await status(), j=s.jobs
- put(`<div class="grid">${[['Текстів у базі',s.indexed],['Доступно помічнику',s.eligible],['У черзі',s.pending],['Повторні спроби',s.errors],['Зібрано карток',s.records],['Голосувань',s.votes]].map(([k,v])=>`<article><div class="big">${v}</div>${k}</article>`).join('')}</div><p class="warn">Охоплення часткове. Ідентифіковано ${s.discovered} записів загального каталогу з ${j.catalogue?.total||'невідомої кількості'}. Реєстр включає різні типи документів. Для автоматичного пошуку використовуємо код статусу 5 і редакції без майбутньої дати. Це технічний фільтр.</p><article><h3>Джерела Верховної Ради</h3><p>Первинні акти · ${j.bulk?date(j.bulk.updated):'початковий набір із шести документів'} · без відповідної картки ${j.bulk?.unmapped?.length||0}</p><p>Бюджет і проєкти · ${j.monitor?.archived?'архів':'збір даних'} · ${date(j.monitor?.checked)} · голосування ${e(j.monitor?.vote)}</p><p>${makeLink('https://data.rada.gov.ua/laws/main/a','Загальний каталог')} · ${makeLink('https://itd.rada.gov.ua/billinfo/Bills/Period','Реєстрація')} · ${makeLink('https://meeting.rada.gov.ua/work/main/voting','Голосування')}</p><p>Налаштована модель · ${e(s.model||'пошук із цитатами')}. Режим кожної відповіді позначено окремо.</p></article>${Object.entries(j).filter(([k])=>k.startsWith('task_')).map(([k,x])=>`<div class="row"><b>${e(k.slice(5))}</b><span>Останній успіх · ${date(x.last_ok)}</span><span class="alert">${e(x.error||(x.running?'В роботі':'OK'))}</span></div>`).join('')}<p><a href="/api/status">Технічний звіт JSON</a> · <a href="/docs">API</a></p>`)
+ put(`<div class="grid">${[['Текстів у базі',s.indexed],['Доступно помічнику',s.eligible],['У черзі',s.pending],['Повторні спроби',s.errors],['Карток монітора',s.records],['Протоколів HTML',s.votes]].map(([k,v])=>`<article><div class="big">${v}</div>${k}</article>`).join('')}</div><p class="warn">Охоплення часткове. Ідентифіковано ${s.discovered} записів загального каталогу з ${j.catalogue?.total||'невідомої кількості'}. Реєстр включає різні типи документів. Для автоматичного пошуку використовуємо код статусу 5 і редакції без майбутньої дати. Це технічний фільтр.</p><article><h3>Джерела Верховної Ради</h3><p>Первинні акти · ${j.bulk?date(j.bulk.updated):'архівна копія'} · без відповідної картки ${j.bulk?.unmapped?.length||0}</p><p>Бюджет і проєкти · ${j.monitor?.archived?'архів':'збір даних'} · ${date(j.monitor?.checked)} · голосування ${e(j.monitor?.vote)}</p><p>${makeLink('https://data.rada.gov.ua/laws/main/a','Загальний каталог')} · ${makeLink('https://itd.rada.gov.ua/billinfo/Bills/Period','Реєстрація')} · ${makeLink('https://meeting.rada.gov.ua/work/main/voting','Голосування')}</p><p>Налаштована модель · ${e(s.model||'пошук із цитатами')}. Режим кожної відповіді позначено окремо.</p></article>${Object.entries(j).filter(([k])=>k.startsWith('task_')).map(([k,x])=>`<div class="row"><b>${e(k.slice(5))}</b><span>Останній успіх · ${date(x.last_ok)}</span><span class="alert">${e(x.error||(x.running?'В роботі':'OK'))}</span></div>`).join('')}<p><a href="/api/status">Технічний звіт JSON</a> · <a href="/docs">API</a></p>`)
 }
 const choices={for:'За',against:'Проти',abstain:'Утримались',novote:'Не голосували',absent:'Відсутні'}
 document.addEventListener('click',async ev=>{
@@ -114,4 +118,3 @@ const load=()=>route().catch(err)
 window.onhashchange=load;load()
 status().catch(()=>$('#health').textContent='База недоступна')
 setInterval(()=>status().catch(()=>$('#health').textContent='Немає зв’язку'),60000)
-

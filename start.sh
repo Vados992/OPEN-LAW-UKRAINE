@@ -3,6 +3,10 @@ set -eu
 cd "$(dirname "$0")"
 docker compose version >/dev/null
 if [ ! -e .env ]; then
+  if docker volume inspect open-law-ukraine_database >/dev/null 2>&1; then
+    echo 'Existing database found. Restore the matching .env from your previous installation before starting.' >&2
+    exit 1
+  fi
   umask 077
   command -v openssl >/dev/null
   file=$(mktemp ./.env.XXXXXX)

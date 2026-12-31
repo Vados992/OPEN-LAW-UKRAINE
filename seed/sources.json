@@ -1,0 +1,177 @@
+{
+  "S01": {
+    "title": "Constitution of Ukraine • Verkhovna Rada",
+    "url": "https://data.rada.gov.ua/ogd/zak/perv/text/d12934.htm",
+    "note": "Articles 57, 93 and 94. Starting point for public communication, formal initiative, signature and entry into force. Confirm the consolidated edition for the chosen date."
+  },
+  "S02": {
+    "title": "Constitutional Court of Ukraine • parliamentary provisions",
+    "url": "https://ccu.gov.ua/publikaciya/verhovna-rada-ukrayiny-statti-75-101",
+    "note": "Court materials on Articles 75–101, including the publication floor and the possibility of a different statutory commencement rule. Consult the cited rulings directly for a live case."
+  },
+  "S03": {
+    "title": "Verkhovna Rada • publication and commencement notice",
+    "url": "https://www.rada.gov.ua/print/256156.html",
+    "note": "The Rada explains how Article 94 applies in a dated publication example for Law 4015-IX. This is a separate example from the leave case."
+  },
+  "S04": {
+    "title": "Rada Open Data Portal • catalogue interface",
+    "url": "https://data.rada.gov.ua/open/main/en/api/page2",
+    "note": "Dataset passport discovery, file metadata and why direct file paths must be refreshed. Used for the connector discovery design."
+  },
+  "S05": {
+    "title": "Rada Open Data Portal • legislation interface",
+    "url": "https://data.rada.gov.ua/open/main/en/api/page3",
+    "note": "Official paths, request header, full-text formats, resource limits and warning against querying the limit before each request."
+  },
+  "S06": {
+    "title": "Rada • legislative document cards",
+    "url": "https://data.rada.gov.ua/open/data/docs",
+    "note": "Catalogue entry for document cards and available dataset formats. Verify each downloaded file and its actual schema before import."
+  },
+  "S07": {
+    "title": "Rada • chronology of document editions",
+    "url": "https://data.rada.gov.ua/open/data/doc-update",
+    "note": "The doc-update dataset describes dated revisions and the form of a link to a selected edition. An undated link may display a later revision."
+  },
+  "S08": {
+    "title": "Rada • publication records",
+    "url": "https://data.rada.gov.ua/open/data/public",
+    "note": "The public dataset lists document publication information. Match issuer, instrument and date to the underlying publication before drawing a legal conclusion."
+  },
+  "S09": {
+    "title": "Rada • initiators in the ninth convocation",
+    "url": "https://data.rada.gov.ua/open/data/en/bills_initiators-skl9/sp%3Adark",
+    "note": "Dataset identifier bills_initiators-skl9. Match initiators through the bill and mandate keys, preserving all named participants and the original source order."
+  },
+  "S10": {
+    "title": "Rada • named voting results in the ninth convocation",
+    "url": "https://data.rada.gov.ua/open/data/en/plenary_vote_results-skl9/sort8",
+    "note": "Dataset identifier plenary_vote_results-skl9. Inspect its actual row structure, source dates and coverage before projecting member histories."
+  },
+  "S11": {
+    "title": "Rada • official card for bill 8313, ninth convocation",
+    "url": "https://itd.rada.gov.ua/billinfo/Bills/CardByRn?conv=9&regNum=8313",
+    "note": "Registration, list of seven initiators, Law 3494-IX, committee materials, supporting files and return events. Open its signed-text entry to inspect the relevant document."
+  },
+  "S12": {
+    "title": "Rada plenary record • vote 25565",
+    "url": "https://meeting.rada.gov.ua/work/vote/vot-25565_skl9",
+    "note": "Final ballot, 22 November 2023 at 12:13. Source for individual examples and the nine political group rows, including recorded absences."
+  },
+  "S13": {
+    "title": "Rada • alternate display of vote 25565",
+    "url": "https://w2.rada.gov.ua/pls/radan_gs09/ns_golos?g_id=25565",
+    "note": "Official results display for the same event, including the total of 322 excluding absences. These two displays have a shared institutional origin."
+  },
+  "S14": {
+    "title": "Rada • bill 8313 voting sequence",
+    "url": "https://meeting.rada.gov.ua/work/vote/en/voting/8313_skl9/ed20231122",
+    "note": "The sitting lists separate amendment motions and the final decision. Confirm exact question text before interpreting each choice."
+  },
+  "S15": {
+    "title": "State Labour Service • change in the general leave limit",
+    "url": "https://dsp.gov.ua/u-priamomu-efiri-suspilnoho-pro-novi-pravyla-nadannia-vidpustok/",
+    "note": "Institutional explanation of the change from 15 to 30 calendar days. Consult the primary provision for the relevant date and any special grounds."
+  },
+  "S16": {
+    "title": "State Labour Service • Article 26 and agreement",
+    "url": "https://dp.dsp.gov.ua/novyny/zapytannia-vidpovid/",
+    "note": "Dated regional guidance on the employer agreement condition, the annual ceiling and the commencement date of the amendment."
+  },
+  "S17": {
+    "title": "Rada • changes of faction and group",
+    "url": "https://data.rada.gov.ua/open/data/uk-ru/mps-trans?lang=en",
+    "note": "Dataset passport mps-trans. Check the covered terms and actual transition dates before assigning any historical affiliation."
+  },
+  "S18": {
+    "title": "President of Ukraine • official documents",
+    "url": "https://www.president.gov.ua/documents/all",
+    "note": "Discovery route for presidential materials. Verify document class and permitted collection method before enabling automated imports."
+  },
+  "S19": {
+    "title": "Rada • normative and legal document collections",
+    "url": "https://data.rada.gov.ua/open/data/zak",
+    "note": "Registry for document cards, classifications, references and histories. Establish issuer-specific coverage for Cabinet and ministry records."
+  },
+  "S20": {
+    "title": "W3C • Web Content Accessibility Guidelines 2.2",
+    "url": "https://www.w3.org/TR/WCAG22/",
+    "note": "Design and test reference for the proposed AA accessibility target. Confirm actual conformance through automated and manual evaluation."
+  },
+  "S21": {
+    "title": "Ukrainian Parliament Commissioner • personal data processing",
+    "url": "https://www.ombudsman.gov.ua/uk/news_details/shcho-take-obrobka-personalnih-danih-ta-hto-obroblyaye-moyi-personalni-dani",
+    "note": "Explanation of processing activities and responsibility. Use the applicable consolidated legislation and an operator-specific assessment for launch."
+  },
+  "S22": {
+    "title": "State Tax Service • Law 2297-VI on personal data",
+    "url": "https://www.tax.gov.ua/fizichnim-osobam/reestratsiya-ta-oblik-fiz/normativno--pravovi-akti/72600.html",
+    "note": "Institutional reference to Ukrainian personal data legislation. Verify subsequent amendments and applicable legal grounds with counsel."
+  },
+  "S23": {
+    "title": "Ukrainian Parliament Commissioner • access to public information",
+    "url": "https://ombudsman.gov.ua/storage/app/media/uploaded-files/ManualShort-print_Book_A4.pdf",
+    "note": "Guidance on public access and limitations. Determine publication and redaction duties separately for each category and source."
+  },
+  "S24": {
+    "title": "NIST • Secure Software Development Framework 1.1",
+    "url": "https://csrc.nist.gov/Pubs/sp/800/218/Final",
+    "note": "SP 800-218 provides a reference for development practices, build evidence and remediation. Map local requirements separately."
+  },
+  "S25": {
+    "title": "NIST • Generative AI Profile",
+    "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+    "note": "AI 600-1 provides a risk-management reference for the assistant, evaluation records and governance. It supplies no reliability guarantee for OLU."
+  },
+  "S26": {
+    "title": "Rules Committee • first half of 2025",
+    "url": "https://reglament.rada.gov.ua/news/dijaln_komit/rishennya_Kom/76013.html",
+    "note": "Decision 76013. Locate programme 0111010 and code 2730. The comparison uses the reimbursement component and the first-half cash and plan figures for the parent line."
+  },
+  "S27": {
+    "title": "Rules Committee • first half of 2026",
+    "url": "https://reglament.rada.gov.ua/news/dijaln_komit/rishennya_Kom/76466.html",
+    "note": "Decision 76466. Inspect the same reporting dimensions and footnote 2 on Article 55. The note describes the reimbursement mechanism for 2026."
+  },
+  "S28": {
+    "title": "Verkhovna Rada • final budget ballot 33425",
+    "url": "https://meeting.rada.gov.ua/work/vote/vot-33425_skl9",
+    "note": "Bill 14000, 3 December 2025. Verify the final question, results by faction, member rows and absences. These counts apply to the whole budget."
+  },
+  "S29": {
+    "title": "Verkhovna Rada • recently registered proposals",
+    "url": "https://itd.rada.gov.ua/billinfo/Bills/Period",
+    "note": "Rolling list used for early screening. The live page will change. Compare the embedded window with the date of the current run before interpreting a candidate."
+  },
+  "S30": {
+    "title": "Rules Committee • decision index",
+    "url": "https://reglament.rada.gov.ua/news/dijaln_komit/rishennya_Kom/",
+    "note": "First-page review of estimate-related titles and discovery of supported half-year reports. The adapter does not claim exhaustive coverage of the historical archive."
+  },
+  "S31": {
+    "title": "Bill 14000",
+    "url": "https://itd.rada.gov.ua/billinfo/Bills/CardByRn?conv=9&regNum=14000",
+    "note": "2025-09-15"
+  },
+  "S32": {
+    "title": "Bill 14208",
+    "url": "https://itd.rada.gov.ua/billinfo/Bills/CardByRn?conv=9&regNum=14208",
+    "note": "2025-11-13"
+  },
+  "S33": {
+    "title": "Estimate 14208 final ballot",
+    "url": "https://meeting.rada.gov.ua/work/vote/vot-33428_skl9",
+    "note": "Separate motion, not budget 14000"
+  },
+  "S34": {
+    "title": "Estimate 14208 motions",
+    "url": "https://meeting.rada.gov.ua/work/vote/voting/14208_skl9/ed20251203",
+    "note": "Includes procedural vote"
+  },
+  "S35": {
+    "title": "Budget 14000 motions",
+    "url": "https://meeting.rada.gov.ua/work/vote/voting/14000_skl9/ed20251203",
+    "note": "Includes reading votes"
+  }
+}

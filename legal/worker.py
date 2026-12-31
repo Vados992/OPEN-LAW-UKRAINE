@@ -231,8 +231,22 @@ def bootstrap():
             record(db, "vote_seed", initial)
 
 
+from .register import (
+    install,
+    install_corpus,
+    refresh_floor,
+    refresh_bills,
+    refresh_dates,
+)
+
+from .context_sources import refresh_context
+
 JOBS = {
+    refresh_floor: 86400,
+    refresh_bills: 86400,
+    refresh_dates: 86400,
     bulk: 86400,
+    refresh_context: 86400,
     vote_list: 3600,
     vote_one: 45,
     monitor: 3600,
@@ -252,11 +266,15 @@ def cycle():
                 continue
             record(db, name, dict(running=True, last_ok=prev.get("last_ok")))
         try:
-            job()
+            extra = job()
             result = dict(
                 last_ok=datetime.now(timezone.utc).isoformat(),
                 due=time.time() + interval,
             )
+            if job is refresh_context and extra and extra.get("degraded_sources"):
+                result.update(
+                    error="ContextUnavailable", last_ok=prev.get("last_ok"), **extra
+                )
         except Exception as exc:
             tries = prev.get("tries", 0) + 1
             result = dict(
@@ -272,11 +290,14 @@ def cycle():
 
 
 def main():
-    bootstrap()
+    init()
     with connect() as guard:
         guard.autocommit = True
         if not guard.execute("select pg_try_advisory_lock(38000) ok").fetchone()["ok"]:
             return
+        bootstrap()
+        install()
+        install_corpus()
         while True:
             guard.execute("select 1")
             if os.getenv("OLU_OFFLINE") != "1":

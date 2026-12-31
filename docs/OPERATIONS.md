@@ -2,7 +2,7 @@
 
 ## Data contract and recovery
 
-The first boot initializes the idempotent PostgreSQL schema, loads the six-text snapshot only into an empty installation and imports the verified parliamentary example. The scheduler uses a session advisory lock. Keep one worker per database and source IP. The web service never accepts arbitrary source URLs. Do not mix a test database with a production database. The test runner creates a random schema and drops only that schema.
+The first boot initializes the idempotent PostgreSQL schema, loads the six-text snapshot only into an empty installation and imports the parliamentary examples, three IX-convocation bundles, four context pages and the full packaged text manifest. Check /health ready, then inspect /v1/coverage. See RC2.md for data scope. The scheduler uses a session advisory lock. Keep one worker per database and source IP. The web service never accepts arbitrary source URLs. Do not mix a test database with a production database. The test runner creates a random schema and drops only that schema.
 
 | Task | Normal cadence after completion | Source and failure behavior |
 |---|---|---|
@@ -72,8 +72,8 @@ Run `docker compose exec -T web python -m legal.model_check` after the model pul
 
 Readers can search records discovered in the broader register and request faster ingestion. Only identifiers already in the official catalogue may be prioritized without a staff credential. The priority queue is bounded and source cooldowns still apply.
 
-## Release evidence and remaining gaps
+## Prior RC1 experiments and remaining gaps
 
-The 31 December 2026 follow-up run loaded one additional, non-primary record through the card and text API. Two general catalogue pages contained 2,000 identifiers. On that working installation, 2,492 texts passed the assistant's status and edition filter. Direct requests with known document and article identifiers returned the correct coordinates for 120 sampled records. This tests navigation only. An update file with 575 IDs exposed mixed-case keys, now normalized before queuing. Tasks reserve periodic capacity for catalogue backfill. The voting service also returned HTTP 504. The starter queue contains 50 official **links** from a saved index. Only the budget example ships with the corresponding recorded ballots.
+The 31 December 2026 follow-up run loaded one additional, non-primary record through the card and text API. Two general catalogue pages contained 2,000 identifiers. On that working installation, 2,492 texts passed the assistant's status and edition filter. Direct requests with known document and article identifiers returned the correct coordinates for 120 sampled records. This tests navigation only. An update file with 575 IDs exposed mixed-case keys, now normalized before queuing. Tasks reserve periodic capacity for catalogue backfill. The voting service also returned HTTP 504. The starter queue contains 50 official **links** from a saved index. RC1 shipped one corresponding roll call. RC2 adds the full TSV population and ten more detailed HTML records.
 
 An actual CPU inference run with qwen2.5:3b included a summary of constitutional article 57 which dropped a material qualification even though its supporting quotation was accurate. This led to the additional limits check and a regression test. The guard checks a finite vocabulary of exact qualifiers. Similar omissions may remain in other subjects. Never use a passing CI run to claim verified legal advice. The assistant may withhold a paraphrase and provide only evidence. Independent Ukrainian legal review is outstanding.
