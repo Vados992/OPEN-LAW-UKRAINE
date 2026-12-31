@@ -1,0 +1,18 @@
+[Unit]
+Description=Open Law Ukraine 3.0 source monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=olu3
+StateDirectoryMode=0750
+WorkingDirectory=/opt/olu3
+ExecStart=/usr/bin/python3 -B /opt/olu3/runner.py live --root /var/lib/olu3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0027
+TimeoutStartSec=10min

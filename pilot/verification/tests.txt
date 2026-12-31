@@ -1,0 +1,24 @@
+test_delta (test_pilot.Modules.test_delta) ... ok
+test_drafts_only (test_pilot.Modules.test_drafts_only) ... ok
+test_duplicate_identity (test_pilot.Modules.test_duplicate_identity) ... ok
+test_mismatch (test_pilot.Modules.test_mismatch) ... ok
+test_missing_authority (test_pilot.Modules.test_missing_authority) ... ok
+test_parser_guard (test_pilot.Modules.test_parser_guard) ... ok
+test_plan (test_pilot.Modules.test_plan) ... ok
+test_title_only (test_pilot.Modules.test_title_only) ... ok
+test_vote (test_pilot.Modules.test_vote) ... ok
+test_window (test_pilot.Modules.test_window) ... ok
+test_zero (test_pilot.Modules.test_zero) ... ok
+test_fallback_vote (test_pilot.Workflow.test_fallback_vote) ... ok
+test_idempotent (test_pilot.Workflow.test_idempotent) ... ok
+test_last_good (test_pilot.Workflow.test_last_good) ... ok
+test_markup (test_pilot.Workflow.test_markup) ... ok
+test_new_and_changed_alert (test_pilot.Workflow.test_new_and_changed_alert) ... ok
+test_extract (test_stages.StageTests.test_extract) ... ok
+test_identity (test_stages.StageTests.test_identity) ... ok
+test_unavailable (test_stages.StageTests.test_unavailable) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.128s
+
+OK

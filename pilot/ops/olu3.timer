@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the OLU 3 monitor at boot and hourly
+
+[Timer]
+OnBootSec=90s
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=60
+Unit=olu3.service
+
+[Install]
+WantedBy=timers.target

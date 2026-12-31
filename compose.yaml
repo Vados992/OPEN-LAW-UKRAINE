@@ -1,0 +1,75 @@
+name: open-law-ukraine
+x-service: &base
+  image: open-law-ukraine:4-local
+  build: .
+  restart: unless-stopped
+  depends_on:
+    db:
+      condition: service_healthy
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+x-db: &db
+  DATABASE_URL: postgresql://olu:${POSTGRES_PASSWORD:?Run start.sh first}@db:5432/olu
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: olu
+      POSTGRES_USER: olu
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run start.sh first}
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U olu -d olu"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  web:
+    <<: *base
+    ports: ["127.0.0.1:${OLU_PORT:-8000}:8000"]
+    volumes: [state:/data:ro]
+    environment:
+      <<: *db
+      OLU_EDITOR_TOKEN: ${OLU_EDITOR_TOKEN:-}
+      OLU_REVIEWER_TOKEN: ${OLU_REVIEWER_TOKEN:-}
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      OLU_MODEL: ${OLU_MODEL:-qwen2.5:3b}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=5)"]
+      interval: 20s
+      timeout: 8s
+      retries: 10
+  worker:
+    <<: *base
+    command: ["python","-m","legal.worker"]
+    volumes: [state:/data]
+    environment:
+      <<: *db
+      OLU_OFFLINE: ${OLU_OFFLINE:-0}
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [ai]
+    restart: unless-stopped
+    volumes: [models:/root/.ollama]
+    healthcheck:
+      test: ["CMD","ollama","list"]
+      timeout: 10s
+      interval: 10s
+      retries: 25
+  load-model:
+    image: ollama/ollama:latest
+    profiles: [ai]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "on-failure:5"
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    command: ["pull","${OLU_MODEL:-qwen2.5:3b}"]
+volumes:
+  state:
+  database:
+  models:

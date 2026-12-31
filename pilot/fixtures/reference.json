@@ -1,0 +1,2529 @@
+{
+  "ballot": {
+    "groups": {
+      "1": "Фракція політичної партії \"СЛУГА НАРОДУ\"",
+      "4": "Фракція політичної партії \"Європейська солідарність\"",
+      "3": "Фракція політичної партії Всеукраїнське об'єднання \"Батьківщина\"",
+      "9": "Депутатська група \"Платформа за життя та мир\" у Верховній Раді України",
+      "5": "Фракція політичної партії \"ГОЛОС\"",
+      "10": "Депутатська група \"Відновлення України\" у Верховній Раді України",
+      "8": "Депутатська група \"Партія \"За майбутнє\"",
+      "7": "Депутатська група \"ДОВІРА\"",
+      "0": "Позафракційні"
+    },
+    "rows": [
+      {
+        "member": "mp-d154_1_skl9",
+        "name": "Аліксійчук Олександр Васильович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn34_skl9",
+        "name": "Ананченко Михайло Олегович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn4_skl9",
+        "name": "Арахамія Давид Георгійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d195_1_skl9",
+        "name": "Арсенюк Олег Олексійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn11_skl9",
+        "name": "Бабак Сергій Віталійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn48_skl9",
+        "name": "Бабій Роман Вячеславович",
+        "group": "1",
+        "choice": "against"
+      },
+      {
+        "member": "mp-d173_1_skl9",
+        "name": "Бакумов Олександр Сергійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn62_skl9",
+        "name": "Бардіна Марина Олегівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn77_skl9",
+        "name": "Безгін Віталій Юрійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn10_skl9",
+        "name": "Беленюк Жан Венсанович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d151_1_skl9",
+        "name": "Березін Максим Юрійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d145_1_skl9",
+        "name": "Боблях Андрій Ростиславович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d163_1_skl9",
+        "name": "Богданець Андрій Володимирович",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-sn95_skl9",
+        "name": "Богуцька Єлізавета Петрівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d204_1_skl9",
+        "name": "Божик Валерій Іванович",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-sn141_skl9",
+        "name": "Божков Олександр Валерійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d220_1_skl9",
+        "name": "Бондар Ганна Вячеславівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn60_skl9",
+        "name": "Бондаренко Олег Володимирович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d14_1_skl9",
+        "name": "Борзова Ірина Наумівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d38_1_skl9",
+        "name": "Бородін Владислав Валерійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn76_skl9",
+        "name": "Брагар Євгеній Вадимович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d25_1_skl9",
+        "name": "Бужанський Максим Аркадійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn89_skl9",
+        "name": "Булах Лада Валентинівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d98_1_skl9",
+        "name": "Бунін Сергій Валерійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d183_1_skl9",
+        "name": "Вагнєр Вікторія Олександрівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d96_1_skl9",
+        "name": "Василевська-Смаглюк Ольга Михайлівна",
+        "group": "1",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d164_1_skl9",
+        "name": "Василів Ігор Володимирович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d158_1_skl9",
+        "name": "Васильєв Ігор Сергійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn143_skl9",
+        "name": "Васюк Олександр Олександрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn72_skl9",
+        "name": "Ватрас Володимир Антонович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn88_skl9",
+        "name": "Веніславський Федір Володимирович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn117_skl9",
+        "name": "Вінтоняк Олена Василівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d87_2_skl9",
+        "name": "Вірастюк Василь Ярославович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d197_2_skl9",
+        "name": "Войцехівський Віталій Олександрович",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-sn65_skl9",
+        "name": "Володіна Дар'я Артемівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn41_skl9",
+        "name": "Воронов Володимир Анатолійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d128_1_skl9",
+        "name": "Гайду Олександр Васильович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn44_skl9",
+        "name": "Галайчук Вадим Сергійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d97_1_skl9",
+        "name": "Галушко Микола Леонідович",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-d167_1_skl9",
+        "name": "Гевко Володимир Леонідович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d62_1_skl9",
+        "name": "Герасименко Ігор Леонідович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d35_1_skl9",
+        "name": "Герман Денис Вадимович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn17_skl9",
+        "name": "Герус Андрій Михайлович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn20_skl9",
+        "name": "Гетманцев Данило Олександрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn109_skl9",
+        "name": "Горбенко Руслан Олександрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d136_1_skl9",
+        "name": "Горенюк Олександр Олександрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d95_1_skl9",
+        "name": "Горобець Олександр Сергійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn114_skl9",
+        "name": "Гривко Сергій Дмитрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn67_skl9",
+        "name": "Гринчук Оксана Анатоліївна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn133_skl9",
+        "name": "Гришина Юлія Миколаївна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d66_1_skl9",
+        "name": "Грищенко Тетяна Миколаївна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d222_1_skl9",
+        "name": "Грищук Роман Павлович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d161_1_skl9",
+        "name": "Гузенко Максим Васильович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d218_1_skl9",
+        "name": "Гурін Дмитро Олександрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d99_1_skl9",
+        "name": "Дануца Олександр Анатолійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d29_1_skl9",
+        "name": "Демченко Сергій Олексійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d132_1_skl9",
+        "name": "Дирдін Максим Євгенович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn32_skl9",
+        "name": "Діденко Юлія Олександрівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn106_skl9",
+        "name": "Дмитрієва Оксана Олександрівна",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-d12_1_skl9",
+        "name": "Драбовський Анатолій Григорович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d213_1_skl9",
+        "name": "Дубнов Артем Васильович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d91_1_skl9",
+        "name": "Дунда Олег Андрійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d190_1_skl9",
+        "name": "Жмеренецький Олексій Сергійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn110_skl9",
+        "name": "Жупанин Андрій Вікторович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn82_skl9",
+        "name": "Заблоцький Мар'ян Богданович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d216_1_skl9",
+        "name": "Забуранна Леся Валентинівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn39_skl9",
+        "name": "Завітневич Олександр Михайлович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn59_skl9",
+        "name": "Загоруйко Аліна Леонідівна",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-sn119_skl9",
+        "name": "Задорожний Андрій Вікторович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d162_1_skl9",
+        "name": "Задорожній Микола Миколайович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d202_1_skl9",
+        "name": "Заремський Максим Валентинович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn118_skl9",
+        "name": "Заславський Юрій Іванович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d31_1_skl9",
+        "name": "Захарченко Володимир Васильович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d172_1_skl9",
+        "name": "Здебський Юрій Вікторович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d209_1_skl9",
+        "name": "Зуб Валерій Олексійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d207_1_skl9",
+        "name": "Зуєв Максим Сергійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d185_1_skl9",
+        "name": "Іванов Володимир Ілліч",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn38_skl9",
+        "name": "Іонушас Сергій Костянтинович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn87_skl9",
+        "name": "Кабанов Олександр Євгенійович",
+        "group": "1",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-sn132_skl9",
+        "name": "Калаур Іван Романович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn24_skl9",
+        "name": "Кальченко Сергій Віталійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d124_1_skl9",
+        "name": "Камельчук Юрій Олександрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d36_1_skl9",
+        "name": "Каптєлов Роман Володимирович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d74_1_skl9",
+        "name": "Касай Геннадій Олександрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d149_1_skl9",
+        "name": "Касай Костянтин Іванович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn49_skl9",
+        "name": "Качура Олександр Анатолійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn53_skl9",
+        "name": "Кириченко Микола Олександрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d24_1_skl9",
+        "name": "Кисилевський Дмитро Давидович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d63_1_skl9",
+        "name": "Кицак Богдан Вікторович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d171_1_skl9",
+        "name": "Кінзбурська Вікторія Олександрівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn43_skl9",
+        "name": "Кісєль Юрій Григорович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn83_skl9",
+        "name": "Клочко Андрій Андрійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn58_skl9",
+        "name": "Коваль Ольга Володимирівна",
+        "group": "1",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-sn45_skl9",
+        "name": "Ковальов Артем Володимирович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d152_1_skl9",
+        "name": "Ковальчук Олександр Володимирович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn68_skl9",
+        "name": "Козак Володимир Васильович",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-d184_2_skl9",
+        "name": "Козир Сергій В'ячеславович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d140_1_skl9",
+        "name": "Колебошин Сергій Валерійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d134_1_skl9",
+        "name": "Колєв Олег Вікторович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d92_1_skl9",
+        "name": "Колюх Валерій Вікторович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d189_1_skl9",
+        "name": "Копанчук Олена Євгенівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn135_skl9",
+        "name": "Копиленко Олександр Любимович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d129_1_skl9",
+        "name": "Копитін Ігор Володимирович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn145_skl9",
+        "name": "Короленко-Усова Валентина Юріївна",
+        "group": "1",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d33_1_skl9",
+        "name": "Корявченков Юрій Валерійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn140_skl9",
+        "name": "Кострійчук Сергій Володимирович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn75_skl9",
+        "name": "Костюх Анатолій Вячеславович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn112_skl9",
+        "name": "Кравчук Євгенія Михайлівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d180_1_skl9",
+        "name": "Красов Олексій Ігорович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn123_skl9",
+        "name": "Крейденко Володимир Вікторович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d32_1_skl9",
+        "name": "Криворучкіна Олена Володимирівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn37_skl9",
+        "name": "Кривошеєв Ігор Сергійович",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-sn61_skl9",
+        "name": "Крячко Михайло Валерійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d101_1_skl9",
+        "name": "Кузбит Юрій Михайлович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d106_1_skl9",
+        "name": "Кузнєцов Олексій Олександрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d67_1_skl9",
+        "name": "Кузьміних Сергій Володимирович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn51_skl9",
+        "name": "Культенко Артем Валерійович",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-sn100_skl9",
+        "name": "Кунаєв Артем Юрійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d169_1_skl9",
+        "name": "Куницький Олександр Олегович",
+        "group": "1",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d70_1_skl9",
+        "name": "Лаба Михайло Михайлович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d135_1_skl9",
+        "name": "Леонов Олексій Олександрович",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-d201_1_skl9",
+        "name": "Лис Олена Георгіївна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d156_1_skl9",
+        "name": "Литвиненко Сергій Анатолійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d178_1_skl9",
+        "name": "Літвінов Олександр Миколайович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d30_1_skl9",
+        "name": "Лічман Ганна Василівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn146_skl9",
+        "name": "Локтіонова Наталія Валентинівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d177_1_skl9",
+        "name": "Любота Дмитро Валерійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d148_1_skl9",
+        "name": "Ляшенко Анастасія Олексіївна",
+        "group": "1",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d203_1_skl9",
+        "name": "Мазурашу Георгій Георгійович",
+        "group": "1",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-sn136_skl9",
+        "name": "Мандзій Сергій Володимирович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn91_skl9",
+        "name": "Маріковський Олександр Валерійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn52_skl9",
+        "name": "Марусяк Олег Романович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn63_skl9",
+        "name": "Марченко Людмила Іванівна",
+        "group": "1",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d193_1_skl9",
+        "name": "Марчук Ігор Петрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn138_skl9",
+        "name": "Маслов Денис Вячеславович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d86_1_skl9",
+        "name": "Матусевич Олександр Борисович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d27_1_skl9",
+        "name": "Медяник В'ячеслав Анатолійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d168_1_skl9",
+        "name": "Мезенцева-Федоренко Марія Сергіївна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d81_1_skl9",
+        "name": "Мельник Павло Вікторович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn149_skl9",
+        "name": "Мельнік Сергій Васильович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn85_skl9",
+        "name": "Мережко Олександр Олександрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d28_1_skl9",
+        "name": "Мисягін Юрій Михайлович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn47_skl9",
+        "name": "Михайлюк Галина Олегівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d150_1_skl9",
+        "name": "Мовчан Олексій Васильович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn103_skl9",
+        "name": "Мокан Василь Іванович",
+        "group": "1",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-sn93_skl9",
+        "name": "Мотовиловець Андрій Вікторович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn56_skl9",
+        "name": "Мошенець Олена Володимирівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn73_skl9",
+        "name": "Мулик Роман Миронович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d100_1_skl9",
+        "name": "Мурдій Ігор Юрійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn96_skl9",
+        "name": "Нагаєвський Артем Сергійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d199_1_skl9",
+        "name": "Нагорняк Сергій Володимирович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d144_1_skl9",
+        "name": "Нальотов Дмитро Олександрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn14_skl9",
+        "name": "Наталуха Дмитро Андрійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d130_1_skl9",
+        "name": "Негулевський Ігор Петрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn36_skl9",
+        "name": "Неклюдов Владлен Михайлович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d26_1_skl9",
+        "name": "Нестеренко Кирилл Олександрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d82_1_skl9",
+        "name": "Нікітіна Марина Вікторівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn127_skl9",
+        "name": "Новіков Михайло Миколайович",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-sn84_skl9",
+        "name": "Овчинникова Юлія Юріївна",
+        "group": "1",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-sn130_skl9",
+        "name": "Остапенко Анатолій Дмитрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d182_1_skl9",
+        "name": "Павліш Павло Васильович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn115_skl9",
+        "name": "Павловський Петро Іванович",
+        "group": "1",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-sn102_skl9",
+        "name": "Павлюк Максим Васильович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d127_1_skl9",
+        "name": "Пасічний Олександр Станіславович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d11_1_skl9",
+        "name": "Пашковський Максим Ігорович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d212_1_skl9",
+        "name": "Перебийніс Максим Вікторович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn90_skl9",
+        "name": "Петруняк Євген Васильович",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-d175_1_skl9",
+        "name": "Пивоваров Євген Павлович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn104_skl9",
+        "name": "Підласа Роксолана Андріївна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn128_skl9",
+        "name": "Подгорна Вікторія Валентинівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn97_skl9",
+        "name": "Потураєв Микита Русланович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn101_skl9",
+        "name": "Припутень Дмитро Сергійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d85_1_skl9",
+        "name": "Прощук Едуард Петрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d221_1_skl9",
+        "name": "Пуртова Анна Анатоліївна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn81_skl9",
+        "name": "Пушкаренко Арсеній Михайлович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn8_skl9",
+        "name": "Радіна Анастасія Олегівна",
+        "group": "1",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-sn18_skl9",
+        "name": "Радуцький Михайло Борисович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn80_skl9",
+        "name": "Рєпіна Елла Анатоліївна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d20_1_skl9",
+        "name": "Рубльов Вячеслав Володимирович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn134_skl9",
+        "name": "Руденко Ольга Сергіївна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn66_skl9",
+        "name": "Савченко Ольга Станіславівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn57_skl9",
+        "name": "Саладуха Ольга Валеріївна",
+        "group": "1",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-d121_1_skl9",
+        "name": "Саламаха Орест Ігорович",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-sn79_skl9",
+        "name": "Салійчук Олександр В'ячеславович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn137_skl9",
+        "name": "Санченко Олександр Володимирович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d39_1_skl9",
+        "name": "Северин Сергій Сергійович",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-d205_1_skl9",
+        "name": "Семінський Олег Валерійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d157_1_skl9",
+        "name": "Скрипка Тетяна Василівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn151_skl9",
+        "name": "Слинько Дмитро Михайлович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn70_skl9",
+        "name": "Сова Олександр Георгійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn33_skl9",
+        "name": "Соломчук Дмитро Вікторович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn46_skl9",
+        "name": "Стернійчук Валерій Олександрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d187_1_skl9",
+        "name": "Стефанчук Микола Олексійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d196_1_skl9",
+        "name": "Стріхарський Андрій Петрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn40_skl9",
+        "name": "Струневич Вадим Олегович",
+        "group": "1",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-sn28_skl9",
+        "name": "Сушко Павло Миколайович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn147_skl9",
+        "name": "Тарарін Микола Олександрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn124_skl9",
+        "name": "Тарасенко Тарас Петрович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn74_skl9",
+        "name": "Тарасов Олег Сергійович",
+        "group": "1",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d89_1_skl9",
+        "name": "Тимофійчук Володимир Ярославович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn111_skl9",
+        "name": "Тістик Ростислав Ярославович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn25_skl9",
+        "name": "Ткаченко Максим Миколайович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d141_1_skl9",
+        "name": "Ткаченко Олександр Михайлович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn54_skl9",
+        "name": "Третьякова Галина Миколаївна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn86_skl9",
+        "name": "Устенко Олексій Олегович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn92_skl9",
+        "name": "Федієнко Олександр Павлович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d84_1_skl9",
+        "name": "Фріс Ігор Павлович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn126_skl9",
+        "name": "Фролов Павло Валерійович",
+        "group": "1",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-sn55_skl9",
+        "name": "Халімон Павло Віталійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn129_skl9",
+        "name": "Хоменко Олена Вікторівна",
+        "group": "1",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-sn131_skl9",
+        "name": "Циба Тетяна Вікторівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn26_skl9",
+        "name": "Чернєв Єгор Володимирович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d138_1_skl9",
+        "name": "Чернявський Степан Миколайович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d34_1_skl9",
+        "name": "Чорний Дмитро Сергійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d131_1_skl9",
+        "name": "Чорноморов Артем Олегович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn139_skl9",
+        "name": "Швачко Антон Олексійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn121_skl9",
+        "name": "Шинкаренко Іван Анатолійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn120_skl9",
+        "name": "Шипайло Остап Ігорович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn107_skl9",
+        "name": "Шол Маргарита Віталіївна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d194_1_skl9",
+        "name": "Шпак Любов Олександрівна",
+        "group": "1",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d77_1_skl9",
+        "name": "Штепа Сергій Сергійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn13_skl9",
+        "name": "Шуляк Олена Олексіївна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn64_skl9",
+        "name": "Юнаков Іван Сергійович",
+        "group": "1",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-sn27_skl9",
+        "name": "Юраш Святослав Андрійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn98_skl9",
+        "name": "Якименко Павло Віталійович",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn113_skl9",
+        "name": "Яковлєва Неллі Іллівна",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-sn5_skl9",
+        "name": "Янченко Галина Ігорівна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d215_1_skl9",
+        "name": "Яременко Богдан Васильович",
+        "group": "1",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-sn15_skl9",
+        "name": "Ясько Єлизавета Олексіївна",
+        "group": "1",
+        "choice": "for"
+      },
+      {
+        "member": "mp-es20_skl9",
+        "name": "Алєксєєв Сергій Олегович",
+        "group": "4",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-es17_skl9",
+        "name": "Ар'єв Володимир Ігорович",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-d119_1_skl9",
+        "name": "Бондар Михайло Леонтійович",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-es25_skl9",
+        "name": "В'ятрович Володимир Михайлович",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-es19_skl9",
+        "name": "Величкович Микола Романович",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-es11_skl9",
+        "name": "Герасимов Артур Володимирович",
+        "group": "4",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-es3_skl9",
+        "name": "Геращенко Ірина Володимирівна",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-d137_1_skl9",
+        "name": "Гончаренко Олексій Олексійович",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-es6_skl9",
+        "name": "Джемілєв Мустафа",
+        "group": "4",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-es7_skl9",
+        "name": "Зінкевич Яна Вадимівна",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-es23_skl9",
+        "name": "Іонова Марія Миколаївна",
+        "group": "4",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-es10_skl9",
+        "name": "Климпуш-Цинцадзе Іванна Орестівна",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-d116_1_skl9",
+        "name": "Княжицький Микола Леонідович",
+        "group": "4",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-es21_skl9",
+        "name": "Князевич Руслан Петрович",
+        "group": "4",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-es12_skl9",
+        "name": "Кубів Степан Іванович",
+        "group": "4",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-d125_1_skl9",
+        "name": "Лопушанський Андрій Ярославович",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-es26_skl9",
+        "name": "Никорак Ірина Петрівна",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-es18_skl9",
+        "name": "Павленко Ростислав Миколайович",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-es1_skl9",
+        "name": "Порошенко Петро Олексійович",
+        "group": "4",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-es22_skl9",
+        "name": "Саврасов Максим Віталійович",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-es9_skl9",
+        "name": "Синютка Олег Михайлович",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-es16_skl9",
+        "name": "Сюмар Вікторія Петрівна",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-es5_skl9",
+        "name": "Федина Софія Романівна",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-es13_skl9",
+        "name": "Фріз Ірина Василівна",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-es8_skl9",
+        "name": "Чийгоз Ахтем Зейтуллайович",
+        "group": "4",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-es14_skl9",
+        "name": "Южаніна Ніна Петрівна",
+        "group": "4",
+        "choice": "against"
+      },
+      {
+        "member": "mp-but11_skl9",
+        "name": "Абдуллін Олександр Рафкатович",
+        "group": "3",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-but14_skl9",
+        "name": "Бондарєв Костянтин Анатолійович",
+        "group": "3",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-d223_1_skl9",
+        "name": "Буймістер Людмила Анатоліївна",
+        "group": "3",
+        "choice": "against"
+      },
+      {
+        "member": "mp-but9_skl9",
+        "name": "Власенко Сергій Володимирович",
+        "group": "3",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-but20_skl9",
+        "name": "Волинець Михайло Якович",
+        "group": "3",
+        "choice": "against"
+      },
+      {
+        "member": "mp-but10_skl9",
+        "name": "Дубіль Валерій Олександрович",
+        "group": "3",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-but25_skl9",
+        "name": "Євтушок Сергій Миколайович",
+        "group": "3",
+        "choice": "against"
+      },
+      {
+        "member": "mp-but24_skl9",
+        "name": "Івченко Вадим Євгенович",
+        "group": "3",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-but23_skl9",
+        "name": "Кабаченко Володимир Вікторович",
+        "group": "3",
+        "choice": "against"
+      },
+      {
+        "member": "mp-but6_skl9",
+        "name": "Кириленко Іван Григорович",
+        "group": "3",
+        "choice": "against"
+      },
+      {
+        "member": "mp-but7_skl9",
+        "name": "Кожем'якін Андрій Анатолійович",
+        "group": "3",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-but12_skl9",
+        "name": "Крулько Іван Іванович",
+        "group": "3",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-but18_skl9",
+        "name": "Кучеренко Олексій Юрійович",
+        "group": "3",
+        "choice": "against"
+      },
+      {
+        "member": "mp-but13_skl9",
+        "name": "Лабунська Анжеліка Вікторівна",
+        "group": "3",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-but27_skl9",
+        "name": "Лукашук Богдан Олегович",
+        "group": "3",
+        "choice": "against"
+      },
+      {
+        "member": "mp-d18_1_skl9",
+        "name": "Мейдич Олег Леонідович",
+        "group": "3",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-but3_skl9",
+        "name": "Наливайченко Валентин Олександрович",
+        "group": "3",
+        "choice": "against"
+      },
+      {
+        "member": "mp-but8_skl9",
+        "name": "Немиря Григорій Михайлович",
+        "group": "3",
+        "choice": "against"
+      },
+      {
+        "member": "mp-but19_skl9",
+        "name": "Ніколаєнко Андрій Іванович",
+        "group": "3",
+        "choice": "against"
+      },
+      {
+        "member": "mp-but21_skl9",
+        "name": "Пузійчук Андрій Вікторович",
+        "group": "3",
+        "choice": "against"
+      },
+      {
+        "member": "mp-but4_skl9",
+        "name": "Соболєв Сергій Владиславович",
+        "group": "3",
+        "choice": "against"
+      },
+      {
+        "member": "mp-but26_skl9",
+        "name": "Соколов Михайло Володимирович",
+        "group": "3",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-but2_skl9",
+        "name": "Тарута Сергій Олексійович",
+        "group": "3",
+        "choice": "against"
+      },
+      {
+        "member": "mp-but1_skl9",
+        "name": "Тимошенко Юлія Володимирівна",
+        "group": "3",
+        "choice": "against"
+      },
+      {
+        "member": "mp-but15_skl9",
+        "name": "Цимбалюк Михайло Михайлович",
+        "group": "3",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-op1_skl9",
+        "name": "Бойко Юрій Анатолійович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op28_skl9",
+        "name": "Борт Віталій Петрович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op9_skl9",
+        "name": "Дунаєв Сергій Володимирович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op12_skl9",
+        "name": "Іоффе Юлій Якович",
+        "group": "9",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-op24_skl9",
+        "name": "Кальцев Володимир Федорович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op36_skl9",
+        "name": "Качний Олександр Сталіноленович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op22_skl9",
+        "name": "Колтунович Олександр Сергійович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op8_skl9",
+        "name": "Ларін Сергій Миколайович",
+        "group": "9",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-op5_skl9",
+        "name": "Льовочкін Сергій Володимирович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op29_skl9",
+        "name": "Макаренко Михайло Васильович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op23_skl9",
+        "name": "Мамка Григорій Миколайович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op33_skl9",
+        "name": "Мамоян Суто Чолоєвич",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op6_skl9",
+        "name": "Німченко Василь Іванович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op25_skl9",
+        "name": "Павленко Юрій Олексійович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op13_skl9",
+        "name": "Папієв Михайло Миколайович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d78_1_skl9",
+        "name": "Пономарьов Олександр Сергійович",
+        "group": "9",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-op32_skl9",
+        "name": "Пузанов Олександр Геннадійович",
+        "group": "9",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-op16_skl9",
+        "name": "Скорик Микола Леонідович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op17_skl9",
+        "name": "Суркіс Григорій Михайлович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op27_skl9",
+        "name": "Чорний Віктор Іванович",
+        "group": "9",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op7_skl9",
+        "name": "Шуфрич Нестор Іванович",
+        "group": "9",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-gol9_skl9",
+        "name": "Бобровська Соломія Анатоліївна",
+        "group": "5",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-gol17_skl9",
+        "name": "Василенко Леся Володимирівна",
+        "group": "5",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d118_1_skl9",
+        "name": "Васильченко Галина Іванівна",
+        "group": "5",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-gol4_skl9",
+        "name": "Железняк Ярослав Іванович",
+        "group": "5",
+        "choice": "against"
+      },
+      {
+        "member": "mp-gol14_skl9",
+        "name": "Костенко Роман Васильович",
+        "group": "5",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-gol15_skl9",
+        "name": "Лозинський Роман Михайлович",
+        "group": "5",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-gol13_skl9",
+        "name": "Осадчук Андрій Петрович",
+        "group": "5",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-d115_1_skl9",
+        "name": "Піпа Наталія Романівна",
+        "group": "5",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-gol8_skl9",
+        "name": "Рахманін Сергій Іванович",
+        "group": "5",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-gol3_skl9",
+        "name": "Рудик Кіра Олександрівна",
+        "group": "5",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-gol2_skl9",
+        "name": "Сірко Юлія Леонідівна",
+        "group": "5",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-gol16_skl9",
+        "name": "Совсун Інна Романівна",
+        "group": "5",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-gol10_skl9",
+        "name": "Стефанишина Ольга Анатоліївна",
+        "group": "5",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-gol26_skl9",
+        "name": "Ташева Таміла Равілівна",
+        "group": "5",
+        "choice": "for"
+      },
+      {
+        "member": "mp-gol5_skl9",
+        "name": "Устінова Олександра Юріївна",
+        "group": "5",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-gol22_skl9",
+        "name": "Хлапук Максим Миколайович",
+        "group": "5",
+        "choice": "against"
+      },
+      {
+        "member": "mp-gol12_skl9",
+        "name": "Цабаль Володимир Володимирович",
+        "group": "5",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-gol20_skl9",
+        "name": "Шараськін Андрій Андрійович",
+        "group": "5",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-gol7_skl9",
+        "name": "Юрчишин Ярослав Романович",
+        "group": "5",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-op20_skl9",
+        "name": "Бурміч Анатолій Петрович",
+        "group": "10",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d103_1_skl9",
+        "name": "Воронько Олег Євгенійович",
+        "group": "10",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d49_1_skl9",
+        "name": "Гнатенко Валерій Сергійович",
+        "group": "10",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d208_2_skl9",
+        "name": "Гунько Анатолій Григорович",
+        "group": "10",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d133_1_skl9",
+        "name": "Дмитрук Артем Геннадійович",
+        "group": "10",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d153_1_skl9",
+        "name": "Іванісов Роман Валерійович",
+        "group": "10",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op15_skl9",
+        "name": "Ісаєнко Дмитро Валерійович",
+        "group": "10",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-op18_skl9",
+        "name": "Кісільов Ігор Петрович",
+        "group": "10",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d51_1_skl9",
+        "name": "Ковальов Олександр Іванович",
+        "group": "10",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d113_1_skl9",
+        "name": "Лукашев Олександр Анатолійович",
+        "group": "10",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op26_skl9",
+        "name": "Приходько Наталія Ігорівна",
+        "group": "10",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op37_skl9",
+        "name": "Славицька Антоніна Керимівна",
+        "group": "10",
+        "choice": "for"
+      },
+      {
+        "member": "mp-op11_skl9",
+        "name": "Столар Вадим Михайлович",
+        "group": "10",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d174_1_skl9",
+        "name": "Фельдман Олександр Борисович",
+        "group": "10",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d76_1_skl9",
+        "name": "Шевченко Євгеній Володимирович",
+        "group": "10",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d211_1_skl9",
+        "name": "Юрченко Олександр Миколайович",
+        "group": "10",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d52_1_skl9",
+        "name": "Яковенко Євген Геннадійович",
+        "group": "10",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d123_1_skl9",
+        "name": "Батенко Тарас Іванович",
+        "group": "8",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d192_1_skl9",
+        "name": "Герега Олександр Володимирович",
+        "group": "8",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d19_1_skl9",
+        "name": "Гузь Ігор Володимирович",
+        "group": "8",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d120_1_skl9",
+        "name": "Дубневич Ярослав Васильович",
+        "group": "8",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d21_1_skl9",
+        "name": "Івахів Степан Петрович",
+        "group": "8",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d23_1_skl9",
+        "name": "Констанкевич Ірина Мирославівна",
+        "group": "8",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d188_1_skl9",
+        "name": "Лабазюк Сергій Петрович",
+        "group": "8",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d155_1_skl9",
+        "name": "М'ялик Віктор Ничипорович",
+        "group": "8",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d160_1_skl9",
+        "name": "Молоток Ігор Федорович",
+        "group": "8",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d22_1_skl9",
+        "name": "Палиця Ігор Петрович",
+        "group": "8",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d198_1_skl9",
+        "name": "Рудик Сергій Ярославович",
+        "group": "8",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d93_1_skl9",
+        "name": "Скороход Анна Костянтинівна",
+        "group": "8",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-sn105_skl9",
+        "name": "Торохтій Богдан Григорович",
+        "group": "8",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d143_1_skl9",
+        "name": "Урбанський Анатолій Ігорович",
+        "group": "8",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d165_1_skl9",
+        "name": "Чайківський Іван Адамович",
+        "group": "8",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d146_1_skl9",
+        "name": "Шаповалов Юрій Анатолійович",
+        "group": "8",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d13_1_skl9",
+        "name": "Юрчишин Петро Васильович",
+        "group": "8",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d64_1_skl9",
+        "name": "Арешонков Володимир Юрійович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d90_1_skl9",
+        "name": "Бабенко Микола Вікторович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d122_1_skl9",
+        "name": "Бакунець Павло Андрійович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d15_1_skl9",
+        "name": "Білозір Лариса Миколаївна",
+        "group": "7",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d16_1_skl9",
+        "name": "Вацак Геннадій Анатолійович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d112_1_skl9",
+        "name": "Вельможний Сергій Анатолійович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d68_1_skl9",
+        "name": "Горват Роберт Іванович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d142_1_skl9",
+        "name": "Кіссе Антон Іванович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d126_1_skl9",
+        "name": "Кіт Андрій Богданович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d147_1_skl9",
+        "name": "Кулініч Олег Іванович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d17_1_skl9",
+        "name": "Кучер Микола Іванович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d71_1_skl9",
+        "name": "Лунченко Валерій Валерійович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d166_1_skl9",
+        "name": "Люшняк Микола Володимирович",
+        "group": "7",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d80_1_skl9",
+        "name": "Мінько Сергій Анатолійович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d72_1_skl9",
+        "name": "Петьовка Василь Васильович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d73_1_skl9",
+        "name": "Поляк Владіслав Миколайович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d210_1_skl9",
+        "name": "Приходько Борис Вікторович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d107_1_skl9",
+        "name": "Сухов Олександр Сергійович",
+        "group": "7",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d114_1_skl9",
+        "name": "Шахов Сергій Володимирович",
+        "group": "7",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d69_1_skl9",
+        "name": "Балога Віктор Іванович",
+        "group": "0",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d217_1_skl9",
+        "name": "Безугла Мар'яна Володимирівна",
+        "group": "0",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d191_1_skl9",
+        "name": "Бондар Віктор Васильович",
+        "group": "0",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d105_1_skl9",
+        "name": "Гриб Вікторія Олександрівна",
+        "group": "0",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d94_1_skl9",
+        "name": "Дубінський Олександр Анатолійович",
+        "group": "0",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-op19_skl9",
+        "name": "Загородній Юрій Іванович",
+        "group": "0",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-but5_skl9",
+        "name": "Кондратюк Олена Костянтинівна",
+        "group": "0",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-sn7_skl9",
+        "name": "Корнієнко Олександр Сергійович",
+        "group": "0",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d65_1_skl9",
+        "name": "Костюк Дмитро Сергійович",
+        "group": "0",
+        "choice": "for"
+      },
+      {
+        "member": "mp-sn23_skl9",
+        "name": "Лерос Гео Багратович",
+        "group": "0",
+        "choice": "against"
+      },
+      {
+        "member": "mp-d58_1_skl9",
+        "name": "Магера Сергій Васильович",
+        "group": "0",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d45_1_skl9",
+        "name": "Магомедов Муса Сергоєвич",
+        "group": "0",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d181_1_skl9",
+        "name": "Микиша Дмитро Сергійович",
+        "group": "0",
+        "choice": "against"
+      },
+      {
+        "member": "mp-sn1_skl9",
+        "name": "Разумков Дмитро Олександрович",
+        "group": "0",
+        "choice": "against"
+      },
+      {
+        "member": "mp-d83_1_skl9",
+        "name": "Савчук Оксана Василівна",
+        "group": "0",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-d179_2_skl9",
+        "name": "Світлична Юлія Олександрівна",
+        "group": "0",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d75_1_skl9",
+        "name": "Соха Роман Васильович",
+        "group": "0",
+        "choice": "novote"
+      },
+      {
+        "member": "mp-sn2_skl9",
+        "name": "Стефанчук Руслан Олексійович",
+        "group": "0",
+        "choice": "for"
+      },
+      {
+        "member": "mp-d219_1_skl9",
+        "name": "Тищенко Микола Миколайович",
+        "group": "0",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d46_1_skl9",
+        "name": "Христенко Федір Володимирович",
+        "group": "0",
+        "choice": "absent"
+      },
+      {
+        "member": "mp-d200_1_skl9",
+        "name": "Яценко Антон Володимирович",
+        "group": "0",
+        "choice": "abstain"
+      },
+      {
+        "member": "mp-d79_1_skl9",
+        "name": "Яцик Юлія Григорівна",
+        "group": "0",
+        "choice": "absent"
+      }
+    ],
+    "url": "https://meeting.rada.gov.ua/work/vote/vot-33425_skl9",
+    "scope": "whole_budget_2026"
+  },
+  "window": [
+    "2026-12-24",
+    "2026-12-31"
+  ],
+  "items": [
+    {
+      "key": "bill-71865",
+      "number": "16357",
+      "registered": "2026-12-30",
+      "title": "Проєкт Закону про внесення зміни до статті 23 Закону України \"Про мобілізаційну підготовку та мобілізацію\" щодо відстрочки від призову на військову службу під час мобілізації для адвокатів",
+      "url": "https://itd.rada.gov.ua/billinfo/Bills/Card/71865",
+      "kind": "registration"
+    },
+    {
+      "key": "bill-71868",
+      "number": "16356",
+      "registered": "2026-12-30",
+      "title": "Проєкт Закону про внесення зміни до статті 10-1 Закону України \"Про соціальний і правовий захист військовослужбовців та членів їх сімей\" щодо уточнення порядку відкликання військовослужбовців з відпусток",
+      "url": "https://itd.rada.gov.ua/billinfo/Bills/Card/71868",
+      "kind": "registration"
+    },
+    {
+      "key": "bill-71867",
+      "number": "16355",
+      "registered": "2026-12-30",
+      "title": "Проєкт Закону про внесення змін до статті 17 Закону України \"Про соціальний і правовий захист військовослужбовців та членів їх сімей\" щодо визначення обставини, які не впливають на розмір моральної шкоди, завданої військовослужбовцям",
+      "url": "https://itd.rada.gov.ua/billinfo/Bills/Card/71867",
+      "kind": "registration"
+    },
+    {
+      "key": "bill-71863",
+      "number": "16354",
+      "registered": "2026-12-29",
+      "title": "Проєкт Закону про внесення змін до деяких законодавчих актів України з метою вдосконалення сфери розрахункових операцій",
+      "url": "https://itd.rada.gov.ua/billinfo/Bills/Card/71863",
+      "kind": "registration"
+    },
+    {
+      "key": "bill-71860",
+      "number": "16307-2",
+      "registered": "2026-12-29",
+      "title": "Проєкт Закону про внесення змін до Податкового кодексу України щодо оподаткування платників єдиного податку з огляду на євроінтеграційні вимоги",
+      "url": "https://itd.rada.gov.ua/billinfo/Bills/Card/71860",
+      "kind": "registration"
+    },
+    {
+      "key": "bill-71864",
+      "number": "16353",
+      "registered": "2026-12-28",
+      "title": "Проєкт Закону про внесення змін до Закону України \"Про освіту\" щодо використання освітнього мобільного додатка \"Мрія\" та е-документа про освіту",
+      "url": "https://itd.rada.gov.ua/billinfo/Bills/Card/71864",
+      "kind": "registration"
+    },
+    {
+      "key": "bill-71859",
+      "number": "16352",
+      "registered": "2026-12-28",
+      "title": "Проєкт Закону про внесення змін до Закону України \"Про державну реєстрацію актів цивільного стану\" щодо державної реєстрації актів цивільного стану, які настали за межами України",
+      "url": "https://itd.rada.gov.ua/billinfo/Bills/Card/71859",
+      "kind": "registration"
+    },
+    {
+      "key": "bill-71834",
+      "number": "16351",
+      "registered": "2026-12-28",
+      "title": "Проєкт Постанови про Звернення Верховної Ради України до Організації Об’єднаних Націй та держав світу щодо започаткування міжнародних переговорів з метою повного ядерного роззброєння",
+      "url": "https://itd.rada.gov.ua/billinfo/Bills/Card/71834",
+      "kind": "registration"
+    },
+    {
+      "key": "bill-71858",
+      "number": "16337-1",
+      "registered": "2026-12-28",
+      "title": "Проєкт Закону про внесення змін до статті 23 Закону України \"Про мобілізаційну підготовку та мобілізацію\" щодо прав педагогічних працівників та здобувачів освіти (без порушення статті 24 Конституції України)",
+      "url": "https://itd.rada.gov.ua/billinfo/Bills/Card/71858",
+      "kind": "registration"
+    },
+    {
+      "key": "bill-71852",
+      "number": "16307-1",
+      "registered": "2026-12-28",
+      "title": "Проєкт Закону про внесення змін до Податкового кодексу України щодо приведення порядку оподаткування платників єдиного податку у відповідність з вимогами Директиви Ради 2006/112/ЄС від 28 листопада 2006 року про спільну систему податку на додану вартість та інших питань спрощеної системи оподаткування",
+      "url": "https://itd.rada.gov.ua/billinfo/Bills/Card/71852",
+      "kind": "registration"
+    },
+    {
+      "key": "committee-76663",
+      "number": "76663",
+      "title": "Рішення про проєкт кошторису Верховної Ради України на 2027 рік",
+      "kind": "committee",
+      "url": "https://reglament.rada.gov.ua/news/dijaln_komit/rishennya_Kom/76663.html"
+    },
+    {
+      "key": "committee-76621",
+      "number": "76621",
+      "title": "Рішення про проєкт кошторису Верховної Ради України на 2027 рік",
+      "kind": "committee",
+      "url": "https://reglament.rada.gov.ua/news/dijaln_komit/rishennya_Kom/76621.html"
+    },
+    {
+      "key": "committee-76575",
+      "number": "76575",
+      "title": "Рішення про звіт Управління справами Апарату Верховної Ради України про виконання кошторису Верховної Ради України за дев’ять місяців 2026 року (лист 03.11.2026 № 15/11-2026/261738 (електронна картка документа (2387052) та про лист Управління справами Апарату Верховної Ради України від 03.11.2026 № 15/11-2026/261061 (2386043)",
+      "kind": "committee",
+      "url": "https://reglament.rada.gov.ua/news/dijaln_komit/rishennya_Kom/76575.html"
+    }
+  ],
+  "reports": [
+    {
+      "year": 2025,
+      "period": "H1",
+      "programme": "0111010",
+      "code": "2730",
+      "currency": "UAH",
+      "plan": 160907100,
+      "cash": 140722600,
+      "mp_reimbursement": 117302500,
+      "url": "https://reglament.rada.gov.ua/news/dijaln_komit/rishennya_Kom/76013.html",
+      "article55": false
+    },
+    {
+      "year": 2026,
+      "period": "H1",
+      "programme": "0111010",
+      "code": "2730",
+      "currency": "UAH",
+      "plan": 420960300,
+      "cash": 405585100,
+      "mp_reimbursement": 382971200,
+      "url": "https://reglament.rada.gov.ua/news/dijaln_komit/rishennya_Kom/76466.html",
+      "article55": true
+    }
+  ],
+  "evidence": {
+    "https://itd.rada.gov.ua/billinfo/Bills/Period": "d7e26accbf82a9ae1a18f75a505d59010f9af0e794a85c83d3ca29b07cfba61a",
+    "https://reglament.rada.gov.ua/news/dijaln_komit/rishennya_Kom/": "dd72a73f91911528fdd9f6c5c3bd30e3d9c8502b58e3b620821f1d5f159b3e91",
+    "https://reglament.rada.gov.ua/news/dijaln_komit/rishennya_Kom/76013.html": "2fe284e4acf5ce208deb6e62c6fb7d4c8d4fdccaa326e62bd3fafc8f0e0f1e7e",
+    "https://reglament.rada.gov.ua/news/dijaln_komit/rishennya_Kom/76466.html": "024e6fa9044faca2844ac35dcedaf231868499c8bbdc36e5b11b6f9206844a67",
+    "https://meeting.rada.gov.ua/work/vote/vot-33425_skl9": "1d75476ea06e380336e3c4dd3505a23a69c78b6f2e56700dad7c015ae9ccb0b4"
+  }
+}
