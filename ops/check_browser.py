@@ -41,10 +41,10 @@ with sync_playwright() as pw:
                 tab.click("#filter button")
                 tab.get_by_text("Знайдено · 273", exact=True).wait_for()
             if slug == "requests":
+                tab.on("dialog", lambda dialog: dialog.accept())
                 tab.locator("button[data-create]").first.click()
                 tab.click("[data-action=reviewed]")
                 tab.wait_for_selector("[data-action=authorised]")
-                tab.on("dialog", lambda dialog: dialog.accept())
                 tab.click("[data-action=remove]")
                 tab.wait_for_selector("[data-action=remove]", state="detached")
                 print("draft flow OK")

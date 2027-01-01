@@ -1,7 +1,7 @@
 'use strict'
-async function v1(path,method='GET',body,key){
+async function v1(path,method='GET',body){
  const headers={'Content-Type':'application/json'}
- if(key)headers.Authorization='Bearer '+key
+ if(path==='cases'||path.startsWith('cases/'))headers['X-OLU-Case']='1'
  const r=await fetch('/v1/'+path,{method,headers,body:JSON.stringify(body),cache:'no-store'})
  if(!r.ok){const d=await r.json().catch(()=>({})); throw Error(typeof d.detail=='string'?d.detail:'Не вдалося завантажити дані · '+r.status)}
  return r.json()
@@ -112,28 +112,60 @@ async function parliamentaryPage(page,a,put){
 }
 async function requestsPage(put){
  const b=(await v1('bills/14000/timeline')).budget
- const saved=JSON.parse(localStorage.oluDrafts||'[]')
+ const saved=await v1('cases')
+ const legacy=JSON.parse(localStorage.getItem('oluDrafts')||'[]')
+ const remember=x=>prompt('Збережіть код відновлення поза браузером. Він одноразовий. Без коду після виходу доступ втрачено.',x.id+':'+x.recovery)
+
  const states={draft:'Чернетка',reviewed:'Перевірено',authorised:'Готово до подання',submitted:'Я подав запит',cancelled:'Скасовано',acknowledged:'Отримано підтвердження',answered:'Отримано відповідь',closed:'Закрито'}
- const drafts=await Promise.all(saved.map(x=>v1('cases/'+x.id,'GET',undefined,x.key).catch(()=>null)))
- put(`<p class="warn">Особистий журнал. Система нічого не надсилає. Подання та відповіді позначаєте самостійно. Ключ доступу зберігається в цьому браузері. Не додавайте особисті дані.</p>
+ const drafts=await Promise.all(saved.map(x=>v1('cases/'+x.id).catch(()=>null)))
+ put(`<p class="warn">Особистий журнал. Система нічого не надсилає. Подання та відповіді позначаєте самостійно. Сеанс діє 30 хв. Записи доступні до 30 днів. Зберігайте код відновлення окремо. Не додавайте особисті дані.</p>
+ <div class="line"><button id="recover">Відновити за кодом</button><button id="leave">Вийти з журналу</button>
+ ${legacy.length?'<button id="upgrade">Перенести старі записи</button><button id="forgetOld">Забути старі ключі</button>':''}</div>
  <article><h3>Створити з перевірених сум</h3><div class="line">${Object.keys(b.M5).map(k=>`<button data-create="${e(k)}">${e(k)}</button>`).join('')}</div></article>`+
  drafts.map((d,i)=>`<article data-i="${i}">${d?`<h2>${e(d.kind)} · ${states[d.state]}</h2>${d.current?'':'<p class="warn">Дані змінилися. Створіть нову чернетку.</p>'}
  <p class="text">${e(d.text)}</p>${block('Журнал',d.history,x=>e(date(x.at))+' · '+e(states[x.state])+' '+e(x.ref))}
  <div class="line"><input maxlength="120" placeholder="Позначка документа" aria-label="Позначка документа">${d.allowed.map(k=>`<button data-action="${e(k)}">${e(states[k])}</button>`).join('')}</div>`:'Запис недоступний'}
- <p><button class="alt" data-action="remove">${d?'Видалити запис':'Забути ключ у браузері'}</button></p></article>`).join(''))
+ <p><button class="alt" data-action="remove">${d?'Видалити запис':'Оновити список'}</button></p></article>`).join(''))
+ const restore=async(id,key)=>{
+  try{
+   const x=await v1('cases/'+enc(id)+'/recover','POST',{key})
+   remember(x)
+   return true
+  }catch(err){alert(err.message);return false}
+ }
+ content.querySelector('#recover').onclick=async()=>{
+  const code=prompt('Одноразовий код відновлення')
+  if(code&&await restore(...code.trim().split(':')))await route()
+ }
+ content.querySelector('#leave').onclick=async()=>{
+  if(confirm('Після виходу знадобиться код відновлення. Вийти?')){
+   await v1('cases','DELETE')
+   await route()
+  }
+ }
+ if(legacy.length){
+  content.querySelector('#upgrade').onclick=async()=>{
+   for(const old of legacy){
+    if(!await restore(old.id,old.key))return
+   }
+   localStorage.removeItem('oluDrafts')
+   await route()
+  }
+  content.querySelector('#forgetOld').onclick=()=>{if(confirm('Забути старі ключі без перенесення?')){localStorage.removeItem('oluDrafts');route()}}
+ }
  for(const el of content.querySelectorAll('button[data-action],button[data-create]'))el.onclick=async()=>{
   el.disabled=true
   try{
-   if(el.dataset.create)saved.unshift(await v1('cases','POST',{release:b.release,kind:el.dataset.create}))
+   if(el.dataset.create)remember(await v1('cases','POST',{release:b.release,kind:el.dataset.create}))
    else{
     const box=el.closest('article'),i=Number(box.dataset.i),x=saved[i],d=drafts[i],action=el.dataset.action
     if(action==='remove'){
      if(!confirm('Видалення незворотне. Продовжити?'))return
-     if(d)await v1('cases/'+x.id,'DELETE',undefined,x.key)
+     if(d)await v1('cases/'+x.id,'DELETE')
      saved.splice(i,1)
-    }else await v1('cases/'+x.id,'POST',{action,revision:d.revision,reference:box.querySelector('input').value},x.key)
+    }else await v1('cases/'+x.id,'POST',{action,revision:d.revision,reference:box.querySelector('input').value})
    }
-   localStorage.oluDrafts=JSON.stringify(saved)
+
    await route()
   }catch(x){alert(x.message)}finally{el.disabled=false}
  }

@@ -134,3 +134,21 @@ CREATE INDEX IF NOT EXISTS member_initiatives_bill ON member_initiatives(bill);
 CREATE TABLE IF NOT EXISTS context_index(receipt bigint PRIMARY KEY REFERENCES receipts, title text NOT NULL);
 CREATE TABLE IF NOT EXISTS withheld_counts(event int PRIMARY KEY, summary jsonb NOT NULL, receipt bigint REFERENCES receipts);
 INSERT INTO schema_versions(version) VALUES(3) ON CONFLICT DO NOTHING;
+
+-- RC3. No provisioned accounts or shared role credentials.
+CREATE TABLE IF NOT EXISTS staff_accounts (
+ login text PRIMARY KEY, duty text NOT NULL CHECK(duty IN ('editor','reviewer')),
+ salt bytea NOT NULL, verifier bytea NOT NULL, factor text NOT NULL,
+ enabled boolean NOT NULL DEFAULT true, last_step bigint NOT NULL DEFAULT -1,
+ failures integer NOT NULL DEFAULT 0, locked_until timestamptz);
+CREATE TABLE IF NOT EXISTS staff_sessions (
+ digest text PRIMARY KEY, login text REFERENCES staff_accounts NOT NULL, expires timestamptz NOT NULL);
+CREATE INDEX IF NOT EXISTS staff_expiry ON staff_sessions(expires);
+ALTER TABLE verified_edges ADD COLUMN IF NOT EXISTS proposer text;
+CREATE TABLE IF NOT EXISTS citizen_sessions(
+ digest text PRIMARY KEY, expires timestamptz NOT NULL);
+ALTER TABLE dossiers ADD COLUMN IF NOT EXISTS session_hash text REFERENCES citizen_sessions ON DELETE SET NULL;
+CREATE INDEX IF NOT EXISTS citizen_expiry ON citizen_sessions(expires);
+CREATE INDEX IF NOT EXISTS dossier_session ON dossiers(session_hash);
+CREATE INDEX IF NOT EXISTS dossier_created ON dossiers(created);
+INSERT INTO schema_versions(version) VALUES(4) ON CONFLICT DO NOTHING;

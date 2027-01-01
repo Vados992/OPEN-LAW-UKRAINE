@@ -1,13 +1,14 @@
 import gzip, os, secrets, json, zipfile, shutil
-import pytest, psycopg
+import pytest, psycopg, pyotp
+from legal import staff
 from fastapi.testclient import TestClient
 from legal import adviser, worker, parliament
 from legal.db import ROOT, connect, read
 from legal.main import app
 from legal.indexer import ingest, reg_ok, apply, staging, flush
 
-EDITOR = {"Authorization": "Bearer " + secrets.token_hex(32)}
-REVIEW = {"Authorization": "Bearer " + secrets.token_hex(32)}
+EDITOR = {}
+REVIEW = {}
 
 
 @pytest.fixture(scope="module")
@@ -26,12 +27,26 @@ def client(tmp_path_factory):
         with pytest.MonkeyPatch.context() as mp:
             mp.setattr(psycopg, "connect", isolated)
             mp.setattr(worker, "STATE", tmp_path_factory.mktemp("state"))
-            mp.setenv("OLU_EDITOR_TOKEN", EDITOR["Authorization"][7:])
-            mp.setenv("OLU_REVIEWER_TOKEN", REVIEW["Authorization"][7:])
             mp.delenv("OLLAMA_URL", raising=False)
             worker.bootstrap()
             worker.bootstrap()
-            with TestClient(app) as c:
+            with TestClient(app, base_url="https://localhost") as c:
+                for duty, headers in (("editor", EDITOR), ("reviewer", REVIEW)):
+                    login = "individual-" + duty
+                    password = secrets.token_urlsafe(24)
+                    factor = pyotp.random_base32()
+                    staff.provision(login, duty, password, factor)
+                    session = c.post(
+                        "/api/staff/session",
+                        json=dict(
+                            login=login,
+                            password=password,
+                            code=pyotp.TOTP(factor).now(),
+                        ),
+                    )
+                    headers["Authorization"] = (
+                        "Bearer " + session.json()["access_token"]
+                    )
                 yield c
     finally:
         with conn(dsn) as db:
@@ -194,7 +209,7 @@ def test_api_versions(client, monkeypatch):
 
 @pytest.mark.parametrize("bad", [False, True])
 def test_model_contract(client, monkeypatch, bad):
-    monkeypatch.setenv("OLLAMA_URL", "http://local")
+    monkeypatch.setenv("OLLAMA_URL", "http://127.0.0.1:11434")
     quote = "Кожному гарантується право знати свої права і обов'язки."
 
     class Fake:

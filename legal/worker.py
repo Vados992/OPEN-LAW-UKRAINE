@@ -298,8 +298,15 @@ def main():
         bootstrap()
         install()
         install_corpus()
+        next_expiry = 0
         while True:
             guard.execute("select 1")
+            if (
+                os.getenv("OLU_DB_ROLE") == "olu_worker"
+                and time.monotonic() >= next_expiry
+            ):
+                guard.execute("select public.olu_expire()")
+                next_expiry = time.monotonic() + 600
             if os.getenv("OLU_OFFLINE") != "1":
                 cycle()
             time.sleep(10)

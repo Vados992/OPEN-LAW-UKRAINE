@@ -184,8 +184,19 @@ def preserves_limits(quote, summary):
     return True
 
 
-def model(q, rows):
+def model_url():
     url = os.getenv("OLLAMA_URL")
+    if os.getenv("OLU_MODEL", "qwen2.5:3b") != "qwen2.5:3b":
+        return None
+    if url == "http://ollama:11434" and os.getenv("OLU_DB_ROLE") == "olu_web":
+        return url
+    if url == "http://127.0.0.1:11434" and not os.getenv("OLU_DB_ROLE"):
+        return url
+    return None
+
+
+def model(q, rows):
+    url = model_url()
     if not url or url == "disabled":
         return
     quote = excerpt(rows[0]["content"])
@@ -195,6 +206,7 @@ def model(q, rows):
         url.rstrip("/") + "/api/chat",
         timeout=httpx.Timeout(150, connect=5),
         trust_env=False,
+        follow_redirects=False,
         json={
             "model": os.getenv("OLU_MODEL", "qwen2.5:3b"),
             "stream": False,
@@ -204,9 +216,7 @@ def model(q, rows):
                 {"role": "system", "content": SYSTEM},
                 {
                     "role": "user",
-                    "content": json.dumps(
-                        {"Питання": q, "Уривок": quote}, ensure_ascii=False
-                    ),
+                    "content": json.dumps({"Уривок": quote}, ensure_ascii=False),
                 },
             ],
         },

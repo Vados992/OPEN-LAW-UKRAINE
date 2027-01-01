@@ -68,7 +68,8 @@ echo Docker не готов. Проверьте WSL 2, виртуализаци�
 goto failed
 
 :ready
-if exist ".env" goto credentials
+if exist ".secrets\olu" goto credentials
+if "%OLU_BACKUP_CONFIRMED%"=="1" if exist ".env" goto credentials
 docker.exe volume inspect open-law-ukraine_database >nul 2>&1
 if not errorlevel 1 goto oldvolume
 :credentials
@@ -77,7 +78,7 @@ if errorlevel 1 goto failed
 docker.exe compose --profile ai config --quiet
 if errorlevel 1 goto failed
 echo [4/5] Подготовка сайта, PostgreSQL и автоматического обновления...
-docker.exe compose up -d --build db web worker
+docker.exe compose up -d --build db web worker gateway
 if errorlevel 1 goto failed
 "%PS%" -NoProfile -Command "$end=(Get-Date).AddMinutes(20); do {try {$r=Invoke-RestMethod -Uri ($env:APP+'/health') -TimeoutSec 5; if ($r.database -and $r.ready -and $r.worker){exit 0}} catch {}; Start-Sleep 3} while ((Get-Date) -lt $end); exit 1"
 if errorlevel 1 goto diagnostics
@@ -110,19 +111,16 @@ if exist "%LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe" set "DESKTOP
 exit /b 0
 
 :envfile
-if exist ".env" exit /b 0
-"%PS%" -NoProfile -Command "$ErrorActionPreference='Stop'; $rng=[Security.Cryptography.RandomNumberGenerator]::Create(); $lines=foreach($key in 'POSTGRES_PASSWORD','OLU_EDITOR_TOKEN','OLU_REVIEWER_TOKEN'){$b=New-Object byte[] 32; $rng.GetBytes($b); $key+'='+[BitConverter]::ToString($b).Replace('-','').ToLowerInvariant()}; $rng.Dispose(); $tmp=[IO.Path]::GetRandomFileName(); [IO.File]::WriteAllLines($tmp,[string[]]$lines,[Text.Encoding]::ASCII); [IO.File]::Move($tmp,'.env')"
+"%PS%" -NoProfile -File "%~dp0ops\secrets.ps1"
 exit /b %errorlevel%
 
 :check
 call :envfile
-if errorlevel 1 exit /b 1
-"%PS%" -NoProfile -Command "$a=@(Get-Content .env); if ($a.Count -ne 3 -or @($a -match '^[A-Z_]+=[0-9a-f]{64}$').Count -ne 3) {exit 1}"
 exit /b %errorlevel%
 
 :oldvolume
-echo Обнаружена база предыдущей установки. Скопируйте её файл .env в эту папку и повторите запуск.
-echo Не удаляйте том с данными и не отправляйте файл .env другим людям.
+echo Обнаружена база предыдущей установки. Сначала сделайте резервную копию. См. docs/RC3.md.
+echo Не удаляйте том с данными и не отправляйте секреты другим людям.
 goto failed
 :diagnostics
 docker.exe compose ps

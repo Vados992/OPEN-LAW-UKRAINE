@@ -4,56 +4,96 @@ x-service: &base
   build: .
   restart: unless-stopped
   depends_on:
-    db:
-      condition: service_healthy
+    migrate:
+      condition: service_completed_successfully
+  pids_limit: 192
   init: true
   read_only: true
   tmpfs: [/tmp]
   security_opt: [no-new-privileges:true]
   cap_drop: [ALL]
-x-db: &db
-  DATABASE_URL: postgresql://olu:${POSTGRES_PASSWORD:?Run start.sh first}@db:5432/olu
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    networks: [database]
+    secrets: [olu]
     restart: unless-stopped
     environment:
       POSTGRES_DB: olu
       POSTGRES_USER: olu
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run start.sh first}
+      POSTGRES_PASSWORD_FILE: /run/secrets/olu
     volumes: [database:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL","pg_isready -U olu -d olu"]
       interval: 5s
       timeout: 4s
       retries: 20
+  migrate:
+    <<: *base
+    networks: [database]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+    command: ["python","-m","legal.migrate"]
+    secrets: [olu, olu_web, olu_worker]
+    environment:
+      DATABASE_URL: postgresql://db:5432/olu
+      OLU_DB_ROLE: olu
   web:
     <<: *base
-    ports: ["127.0.0.1:${OLU_PORT:-8000}:8000"]
+    networks: [database, inference, frontend]
+    secrets: [olu_web]
+    mem_limit: 1536m
+    cpus: 2
     volumes: [state:/data:ro]
     environment:
-      <<: *db
-      OLU_EDITOR_TOKEN: ${OLU_EDITOR_TOKEN:-}
-      OLU_REVIEWER_TOKEN: ${OLU_REVIEWER_TOKEN:-}
-      OLU_SANDBOX_TOKEN: ${OLU_SANDBOX_TOKEN:-}
+      DATABASE_URL: postgresql://db:5432/olu
+      OLU_DB_ROLE: olu_web
+      OLU_PUBLIC_HOST: ${OLU_PUBLIC_HOST:-}
       OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
-      OLU_MODEL: ${OLU_MODEL:-qwen2.5:3b}
+      OLU_MODEL: qwen2.5:3b
     healthcheck:
       test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=5)"]
       interval: 20s
       timeout: 8s
       retries: 10
+  gateway:
+    image: nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+    entrypoint: ["nginx","-g","daemon off;"]
+    depends_on: [web]
+    networks: [frontend, edge]
+    restart: unless-stopped
+    read_only: true
+    user: "101:101"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    cpus: 1
+    mem_limit: 128m
+    pids_limit: 32
+    ports: ["127.0.0.1:${OLU_PORT:-8000}:8080"]
+    volumes:
+      - ./ops/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ops/local.conf:/etc/nginx/site.conf:ro
   worker:
     <<: *base
+    networks: [database, upstream]
+    secrets: [olu_worker]
     command: ["python","-m","legal.worker"]
     volumes: [state:/data]
     environment:
-      <<: *db
+      DATABASE_URL: postgresql://db:5432/olu
+      OLU_DB_ROLE: olu_worker
       OLU_OFFLINE: ${OLU_OFFLINE:-0}
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5
     profiles: [ai]
+    networks: [inference]
     restart: unless-stopped
+    environment:
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_DEBUG: "0"
     volumes: [models:/root/.ollama]
     healthcheck:
       test: ["CMD","ollama","list"]
@@ -61,16 +101,45 @@ services:
       interval: 10s
       retries: 25
   load-model:
-    image: ollama/ollama:latest
+    image: ollama/ollama@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5
     profiles: [ai]
-    depends_on:
-      ollama:
-        condition: service_healthy
-    restart: "on-failure:5"
+    networks: [model_download]
+    volumes: [models:/root/.ollama]
+    restart: "on-failure:3"
     environment:
-      OLLAMA_HOST: http://ollama:11434
-    command: ["pull","${OLU_MODEL:-qwen2.5:3b}"]
+      OLLAMA_HOST: 127.0.0.1:11434
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        ollama serve &
+        server=$$!
+        trap 'kill "$$server" || true' EXIT
+        n=0
+        until ollama list >/dev/null 2>&1; do
+          n=$$((n+1))
+          [ "$$n" -lt 60 ] || exit 1
+          sleep 1
+        done
+        ollama show qwen2.5:3b >/dev/null 2>&1 || ollama pull qwen2.5:3b
 volumes:
   state:
   database:
   models:
+
+secrets:
+  olu:
+    file: ./.secrets/olu
+  olu_web:
+    file: ./.secrets/olu_web
+  olu_worker:
+    file: ./.secrets/olu_worker
+networks:
+  database:
+    internal: true
+  inference:
+    internal: true
+  frontend:
+    internal: true
+  edge: {}
+  upstream: {}
+  model_download: {}

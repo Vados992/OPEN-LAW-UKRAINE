@@ -6,3 +6,10 @@ state
 **/out/
 .venv
 .env.*
+.secrets*
+*.key
+*.pem
+*.gpg
+*.dump
+*.age
+backups/

@@ -1,5 +1,5 @@
 from contextlib import asynccontextmanager
-import os, secrets, difflib, threading
+import os, difflib, threading
 from uuid import uuid4, UUID
 from datetime import date, datetime
 from fastapi import FastAPI, HTTPException, Header, Query, Request
@@ -8,11 +8,13 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from .db import ROOT, connect, init, event, audit
 from .indexer import source, reg_ok, signature_lines
-from .adviser import answer, retrieve, explicit_exception_lost
+from .adviser import answer, retrieve, explicit_exception_lost, model_url
 from .parliament import MON
 from .worker import enqueue
 from .catalog import router
-from . import paths, civic, exports
+from .perimeter import precheck, deny
+from fastapi.exceptions import RequestValidationError
+from . import paths, civic, exports, staff
 
 
 @asynccontextmanager
@@ -21,8 +23,9 @@ async def startup(app):
     yield
 
 
-app = FastAPI(title="Open Law Ukraine", version="4.0.0-rc2", lifespan=startup)
+app = FastAPI(title="Open Law Ukraine", version="4.0.0-rc3", lifespan=startup)
 app.include_router(router)
+app.include_router(staff.router)
 app.include_router(paths.router)
 app.include_router(civic.router)
 app.include_router(exports.router)
@@ -31,7 +34,7 @@ slots = threading.BoundedSemaphore(3)
 
 @app.middleware("http")
 async def guard(req: Request, call_next):
-    resp = await call_next(req)
+    resp = await precheck(req) or await call_next(req)
     resp.headers["X-Content-Type-Options"] = "nosniff"
     resp.headers["Referrer-Policy"] = "no-referrer"
     resp.headers["X-Frame-Options"] = "DENY"
@@ -51,23 +54,16 @@ async def guard(req: Request, call_next):
     return resp
 
 
+@app.exception_handler(RequestValidationError)
+async def sanitized_validation(req, exc):
+    # Avoid echoing rejected credentials, recovery codes and citizen questions.
+    return deny(422)
+
+
 def need(row):
     if not row:
         raise HTTPException(404, "Запис не знайдено")
     return row
-
-
-def auth(token, roles=("editor", "reviewer")):
-    keys = {
-        r: os.getenv("OLU_" + r.upper() + "_TOKEN", "") for r in ("editor", "reviewer")
-    }
-    if keys["editor"] != keys["reviewer"]:
-        for role in roles:
-            if len(keys[role]) >= 32 and secrets.compare_digest(
-                "Bearer " + keys[role], token
-            ):
-                return role
-    raise HTTPException(403, "Недостатньо прав")
 
 
 @app.get("/health")
@@ -106,9 +102,7 @@ def status():
         return dict(
             **counts,
             jobs=ops,
-            model=os.getenv("OLU_MODEL", "qwen2.5:3b")
-            if os.getenv("OLLAMA_URL") not in (None, "", "disabled")
-            else None,
+            model=os.getenv("OLU_MODEL", "qwen2.5:3b") if model_url() else None,
         )
 
 
@@ -339,8 +333,8 @@ def correction_status(tracking: UUID):
 
 @app.get("/api/staff")
 def inbox(authorization: str = Header("")):
-    auth(authorization)
     with connect() as db:
+        staff.auth(db, authorization)
         return dict(
             corrections=db.execute(
                 "select * from reviews where state='open' order by opened limit 200"
@@ -357,9 +351,9 @@ def inbox(authorization: str = Header("")):
 
 @app.post("/api/staff/draft")
 def draft(p: Pin, authorization: str = Header("")):
-    who = auth(authorization, ["editor"])
     k = uuid4()
     with connect() as db:
+        who = staff.auth(db, authorization, ["editor"])
         pin(db, p)
         excerpt = db.execute(
             "select content from sections where reg=%s and sha=%s and seq=%s",
@@ -374,7 +368,7 @@ def draft(p: Pin, authorization: str = Header("")):
             "insert into approvals(id,reg,sha,seq,explanation,editor) values(%s,%s,%s,%s,%s,%s)",
             (k, p.reg, p.sha, p.seq, p.note, who),
         )
-        audit(db, who, "draft", k)
+        audit(db, who, "draft", k, reg=p.reg, sha=p.sha, seq=p.seq)
     return dict(id=k)
 
 
@@ -391,9 +385,9 @@ class Decision(BaseModel):
 @app.post("/v1/staff/reviews")
 @app.post("/api/staff/decision")
 def decide(p: Decision, authorization: str = Header("")):
-    who = auth(authorization, ["reviewer"])
     act = p.action
     with connect() as db:
+        who = staff.auth(db, authorization, ["reviewer"])
         if act == "fetch":
             if not reg_ok(p.reg):
                 raise HTTPException(422, "Невірний nreg")
@@ -429,7 +423,7 @@ def decide(p: Decision, authorization: str = Header("")):
                 db.execute(
                     """update approvals p set status=%s,reviewer=%s,changed=now() where p.id=%s and
               p.status=%s and editor<>%s and (%s!='publish' or exists(select from acts where reg=p.reg and current_sha=p.sha
-              and active and searchable and not exists(select from holds where reg=p.reg and sha=p.sha))) returning reg""",
+              and active and searchable and not exists(select from holds where reg=p.reg and sha=p.sha))) returning reg,sha,editor""",
                     (
                         status,
                         who,
@@ -441,7 +435,14 @@ def decide(p: Decision, authorization: str = Header("")):
                 ).fetchone()
             )
             event(db, act, row["reg"], id=str(p.id))
-        audit(db, who, act, p.id or p.reg, reason=p.reason, sha=p.sha)
+        audit(
+            db,
+            who,
+            act,
+            p.id or p.reg,
+            reason=p.reason,
+            sha=row["sha"] if act in ("publish", "reject", "withdraw") else p.sha,
+        )
     return dict(ok=True)
 
 

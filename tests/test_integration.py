@@ -123,12 +123,15 @@ def test_history(full):
 
 def test_civic(full):
     b = full.get("/v1/bills/14000/timeline").json()["budget"]
+    h = {"X-OLU-Case": "1"}
     x = full.post(
-        "/v1/cases", json=dict(release=b["release"], kind=next(iter(b["M5"])))
+        "/v1/cases",
+        headers=h,
+        json=dict(release=b["release"], kind=next(iter(b["M5"]))),
     ).json()
-    h = {"Authorization": "Bearer " + x["key"]}
+    assert "key" not in x and x["recovery"]
     url = "/v1/cases/" + x["id"]
-    assert not x["automatic_submission"] and full.get(url).status_code == 404
+    assert not x["automatic_submission"] and full.get(url).status_code == 403
     assert "secret" not in full.get(url, headers=h).json()
     assert (
         full.post(url, json=dict(revision=0, action="submitted"), headers=h).status_code

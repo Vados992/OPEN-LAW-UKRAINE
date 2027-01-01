@@ -1,11 +1,13 @@
 """Opt-in local inbox and a citizen-controlled record. No external delivery implied."""
 
-from fastapi import APIRouter, HTTPException, Header, Query
+from fastapi import APIRouter, HTTPException, Header, Query, Request, Response
 from pydantic import BaseModel, Field
 from uuid import uuid4, UUID
 from datetime import date
 import secrets, hashlib, os, json
 from .db import J, connect, event, audit
+
+from .citizen import COOKIE, check, session
 
 router = APIRouter()
 
@@ -44,11 +46,52 @@ NEXT = {
 }
 
 
+@router.get("/v1/cases")
+def mine(request: Request):
+    with connect() as db:
+        return db.execute(
+            """select id from dossiers where session_hash=%s and created>now()-interval '30 days' order by created desc""",
+            (session(db, request),),
+        ).fetchall()
+
+
+@router.delete("/v1/cases")
+def leave(request: Request, response: Response):
+    with connect() as db:
+        db.execute(
+            "delete from citizen_sessions where digest=%s", (session(db, request),)
+        )
+    response.delete_cookie(
+        COOKIE, secure=True, httponly=True, samesite="strict", path="/"
+    )
+    return {"ok": True}
+
+
+class Recovery(BaseModel):
+    key: str = Field(min_length=32, max_length=96)
+
+
+@router.post("/v1/cases/{i}/recover")
+def recover(i: UUID, p: Recovery, request: Request, response: Response):
+    with connect() as db:
+        sid = session(db, request, response)
+        key = secrets.token_urlsafe(32)
+        row = db.execute(
+            """update dossiers set secret=%s,session_hash=%s where id=%s and secret=%s
+                and created>now()-interval '30 days' returning id""",
+            (digest(key), sid, i, digest(p.key)),
+        ).fetchone()
+        if not row:
+            raise HTTPException(404, "Запис недоступний")
+        return {"id": i, "recovery": key}
+
+
 @router.post("/v1/cases", status_code=201)
-def start(p: Track):
+def start(p: Track, request: Request, response: Response):
     i = uuid4()
     key = secrets.token_urlsafe(32)
     with connect() as db:
+        sid = session(db, request, response)
         data = db.execute(
             "select data from snapshots order by captured desc limit 1"
         ).fetchone()
@@ -59,35 +102,37 @@ def start(p: Track):
         ):
             raise HTTPException(409, "Оновіть чернетку")
         db.execute(
-            """insert into dossiers(id,secret,release,kind,state,revision,history)
-          values(%s,%s,%s,%s,'draft',0,jsonb_build_array(jsonb_build_object('state','draft','at',now())))""",
-            (i, digest(key), p.release, p.kind),
+            """insert into dossiers(id,secret,release,kind,state,revision,session_hash,history)
+          values(%s,%s,%s,%s,'draft',0,%s,jsonb_build_array(jsonb_build_object('state','draft','at',now())))""",
+            (i, digest(key), p.release, p.kind, sid),
         )
-    return dict(id=i, key=key, automatic_submission=False)
+    return dict(id=i, recovery=key, automatic_submission=False)
 
 
 @router.get("/v1/cases/{i}")
-def get_case(i: UUID, authorization: str = Header("")):
+def get_case(i: UUID, request: Request):
     with connect() as db:
         row = db.execute(
             """select d.*,s.data->'M5'->d.kind as text,
-         d.release=(select key from snapshots order by captured desc limit 1) as current from dossiers d join snapshots s on d.release=s.key where d.id=%s""",
+         d.release=(select key from snapshots order by captured desc limit 1) as current from dossiers d join snapshots s on d.release=s.key where d.id=%s and d.created>now()-interval '30 days'""",
             (i,),
         ).fetchone()
-        token(row, authorization)
+        check(row, session(db, request))
         row.pop("secret")
+        row.pop("session_hash")
         return dict(
             **row, allowed=NEXT.get(row["state"], []), external_status="user_reported"
         )
 
 
 @router.post("/v1/cases/{i}")
-def step(i: UUID, p: Step, authorization: str = Header("")):
+def step(i: UUID, p: Step, request: Request):
     with connect() as db:
         row = db.execute(
-            "select * from dossiers where id=%s for update", (i,)
+            "select * from dossiers where id=%s and created>now()-interval '30 days' for update",
+            (i,),
         ).fetchone()
-        token(row, authorization)
+        check(row, session(db, request))
         if p.revision != row["revision"] or p.action not in NEXT.get(row["state"], []):
             raise HTTPException(409, "Неприпустимий перехід")
         if (
@@ -111,13 +156,14 @@ def step(i: UUID, p: Step, authorization: str = Header("")):
 
 
 @router.delete("/v1/cases/{i}")
-def delete(i: UUID, authorization: str = Header("")):
+def delete(i: UUID, request: Request):
     with connect() as db:
-        token(
+        check(
             db.execute(
-                "select secret from dossiers where id=%s for update", (i,)
+                "select session_hash from dossiers where id=%s and created>now()-interval '30 days' for update",
+                (i,),
             ).fetchone(),
-            authorization,
+            session(db, request),
         )
         db.execute("delete from dossiers where id=%s", (i,))
     return {"deleted": True}
@@ -192,20 +238,20 @@ class Link(BaseModel):
 
 @router.post("/v1/staff/links")
 def propose(p: Link, authorization: str = Header("")):
-    from .main import auth
+    from .staff import auth
 
-    who = auth(authorization, ["editor"])
     i = uuid4()
     if p.valid_to and p.valid_to <= p.valid_from:
         raise HTTPException(422, "Інтервал")
     with connect() as db:
+        who = auth(db, authorization, ["editor"])
         if not db.execute(
             "select 1 from receipts where id=%s", (p.receipt,)
         ).fetchone():
             raise HTTPException(404, "Джерело")
         db.execute(
-            """insert into verified_edges(id,kind,subject,target,receipt,locator,valid_from,valid_to)
-        values(%s,%s,%s,%s,%s,%s,%s,%s)""",
+            """insert into verified_edges(id,kind,subject,target,receipt,locator,valid_from,valid_to,proposer)
+        values(%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
             (
                 i,
                 p.kind,
@@ -215,6 +261,7 @@ def propose(p: Link, authorization: str = Header("")):
                 p.locator,
                 p.valid_from,
                 p.valid_to,
+                who,
             ),
         )
         audit(db, who, "propose", i)
@@ -228,15 +275,15 @@ def decide(
     reason: str = Query(min_length=4, max_length=250),
     authorization: str = Header(""),
 ):
-    from .main import auth
+    from .staff import auth
 
-    who = auth(authorization, ["reviewer"])
     if action not in ["published", "withdrawn", "rejected"]:
         raise HTTPException(422, "Дія")
     with connect() as db:
+        who = auth(db, authorization, ["reviewer"])
         row = db.execute(
-            "update verified_edges set status=%s,decided=now() where id=%s and status=%s returning subject",
-            (action, i, "published" if action == "withdrawn" else "draft"),
+            "update verified_edges set status=%s,decided=now() where id=%s and status=%s and (proposer<>%s or %s='withdrawn') returning subject",
+            (action, i, "published" if action == "withdrawn" else "draft", who, action),
         ).fetchone()
         if not row:
             raise HTTPException(409, "Стан змінився")
