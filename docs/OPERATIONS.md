@@ -21,11 +21,11 @@ PostgreSQL stores observed versions, normalized fragments and the source metadat
 
 Questions use Ukrainian stemming and PostgreSQL full-text ranking with article and title hints. Optional exact act scope uses the Rada nreg key. Compare returned titles, article numbers and dated links. An extract is a search hit. The application cannot guarantee semantic sufficiency. Queries with personal legal stakes recognized by the risk filter or stale material return sources for review. The vocabulary filter has false negatives. Avoid personal information.
 
-Ollama receives the question and one exact excerpt from the highest ranked source. Code attaches the quoted text directly from PostgreSQL. Set OLLAMA_URL only to a trusted model service. The default uses the private Compose network. Only structurally valid replies referencing a supplied quote, with basic checks on overlap, negation and digits, may appear as unreviewed output. These checks do not prove entailment. The fallback shows a quote if inference fails. A published explanation is bound to the exact fragment and is not a judgment on a reader's case. Separate experts should assess multilingual questions, emergency legislation, repeals, changes of scope, adversarial prompts and contradictory evidence before expanding access.
+Ollama receives one exact excerpt from the highest ranked source. Code attaches the quoted text directly from PostgreSQL. Only the approved local destination and model are accepted. The original question stays in the retrieval layer. The default uses the private Compose network. Only structurally valid replies referencing a supplied quote, with basic checks on overlap, negation and digits, may appear as unreviewed output. These checks do not prove entailment. The fallback shows a quote if inference fails. A published explanation is bound to the exact fragment and is not a judgment on a reader's case. Separate experts should assess multilingual questions, emergency legislation, repeals, changes of scope, adversarial prompts and contradictory evidence before expanding access.
 
 ## Staff operations
 
-Use the Swagger UI at /docs on a trusted host. Supply the entire Authorization header value `Bearer <role secret>`. Distribute OLU_EDITOR_TOKEN and OLU_REVIEWER_TOKEN to separate users through a secret manager. Equal or short tokens fail closed. Local tokens identify roles only. Rotate by changing the values and recreating web. Never paste secrets into tickets, URLs or browser storage.
+Provision each operator as described in [RC3](RC3.md). Sign in through POST /api/staff/session with the individual login, password and current authenticator code. Use the short-lived Bearer access token in the Authorization header. DELETE /api/staff/session ends the session. Keep credentials and session tokens out of tickets, URLs and browser storage.
 
 1. GET /api/staff gives unresolved corrections, drafts, holds and recent audit events. GET /api/document supplies the reg, selected edition sha and section seq. Check the original text.
 2. POST /api/staff/draft as editor with reg, sha, seq and note. Keep the UUID. POST /api/staff/decision as reviewer with id, action publish or reject, and a reason. The reviewer can withdraw a published draft. Resolve a correction separately using its own UUID and action resolve.
@@ -35,10 +35,10 @@ Use the Swagger UI at /docs on a trusted host. Supply the entire Authorization h
 
 ## Verification and release
 
-For source execution install Python 3.12 and PostgreSQL 16. Export DATABASE_URL to a dedicated database with schema permissions. Install requirements then use separate processes.
+Only on a disposable test cluster, for source execution install Python 3.12 and PostgreSQL 16. Export DATABASE_URL to a dedicated database with schema permissions. Install requirements then use separate processes.
 
 ```sh
-python -m pip install -r requirements.txt pytest
+python -m pip install --only-binary=:all: --require-hashes -r requirements-test.txt
 python -m pytest -q tests
 (cd pilot && python -m unittest discover -s tests)
 python -m legal.worker
@@ -50,21 +50,7 @@ Local acceptance run on 31 December 2026 used 2,967 matched primary texts, 103,7
 
 ## Backups and public service checklist
 
-Stop ingestion during a coordinated backup. Protect the resulting directory, which can include citizen reports. Keep encrypted off-host copies of database, state and secrets separately. Restore only to a fresh isolated database and an empty volume. Rehearse restore and compare counts, holds, editions and a sample of source links before cutover.
-
-```sh
-umask 077
-mkdir -p ../olu-backup
-docker compose stop worker web
-docker compose exec -T db pg_dump -Fc -U olu olu > ../olu-backup/olu.dump
-docker compose cp worker:/data ../olu-backup/state
-docker compose start web worker
-docker compose exec -T db pg_restore -l < ../olu-backup/olu.dump | head
-```
-
-For a rehearsal, restore with pg_restore --exit-on-error --no-owner into a new empty database, copy state into the isolated installation, and bring it up offline. Never use down -v on an installation containing user data.
-
-Before public access replace local role keys with individual identities and MFA, separate migration and application database permissions, add TLS, size and rate limits, privacy retention rules for reports, monitoring for scheduler age, protected audit replication, independent security and legal review, backup drills and load testing. Review licenses and pin images and packages to tested digests. The bundled Compose configuration is intended for a private pilot.
+Follow the [RC3 recovery procedure](RC3.md). Keep all sessions, staff credentials, private journals and opt-ins out of recovery dumps. Store the operator keys independently. Use a fresh cluster for drills and reconcile publication status before any cutover. Never use down -v on an installation containing user data.
 
 ## Local inference validation
 

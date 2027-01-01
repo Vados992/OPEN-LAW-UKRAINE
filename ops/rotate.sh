@@ -7,6 +7,7 @@ cd "$(dirname "$0")/.."
 tmp=$(mktemp -d .secrets-rotate.XXXXXXXX)
 for role in olu_web olu_worker; do
   cp ".secrets/$role" "$tmp/$role"
+  chmod 444 "$tmp/$role"
   openssl rand -hex 32 >"$tmp/$role.next"
   chmod 444 "$tmp/$role.next"
 done

@@ -1,6 +1,7 @@
 """One-shot bootstrap for the dedicated Compose cluster. No web/worker DDL."""
 
 from psycopg import sql
+
 from .db import ROOT, connect, secret
 
 

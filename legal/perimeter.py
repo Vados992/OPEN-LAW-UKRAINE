@@ -1,7 +1,9 @@
 """Bound local app traffic. The optional TLS gateway enforces edge limits as well."""
 
+import os
+import time
 from collections import OrderedDict
-import os, time
+
 from fastapi.responses import JSONResponse
 
 
@@ -35,10 +37,7 @@ async def precheck(req):
     host = req.headers.get("host", "").lower()
     name = host.split(":")[0]
     public = os.getenv("OLU_PUBLIC_HOST", "").lower()
-    if not name or (
-        name not in ("127.0.0.1", "localhost", public)
-        and not (name == "testserver" and not os.getenv("OLU_DB_ROLE"))
-    ):
+    if not name or name not in ("127.0.0.1", "localhost", public):
         return deny(400)
     if req.headers.get("sec-fetch-site") == "cross-site" and req.method not in (
         "GET",

@@ -21,6 +21,8 @@ audit_sql="SELECT row_to_json(a)::text FROM audit a ORDER BY id"
 case "$action" in
   audit|backup)
     mkdir -m 700 "$dir"
+    dir=$(cd "$dir" && pwd)
+    case "$dir/" in "$PWD/"*) echo 'Use storage outside the checkout' >&2; exit 2 ;; esac
     if [[ $action == backup ]]; then
       # Volatile credentials, opted-in identifiers and private journals are never replayed.
       db pg_dump -U olu -d olu --format=custom --no-owner --no-acl \

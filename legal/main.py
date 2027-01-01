@@ -422,8 +422,8 @@ def decide(p: Decision, authorization: str = Header("")):
             row = need(
                 db.execute(
                     """update approvals p set status=%s,reviewer=%s,changed=now() where p.id=%s and
-              p.status=%s and editor<>%s and (%s!='publish' or exists(select from acts where reg=p.reg and current_sha=p.sha
-              and active and searchable and not exists(select from holds where reg=p.reg and sha=p.sha))) returning reg,sha,editor""",
+              p.status=%s and editor<>%s and (%s!='publish' or (exists(select from staff_accounts where login=p.editor and duty='editor' and enabled) and exists(select from acts where reg=p.reg and current_sha=p.sha
+              and active and searchable and not exists(select from holds where reg=p.reg and sha=p.sha)))) returning reg,sha,editor""",
                     (
                         status,
                         who,

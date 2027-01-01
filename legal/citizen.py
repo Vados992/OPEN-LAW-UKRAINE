@@ -1,7 +1,9 @@
 """Short browser sessions and rotating, user-held recovery codes."""
 
-from fastapi import HTTPException, Request, Response
 import secrets
+
+from fastapi import HTTPException, Request, Response
+
 from .staff import digest
 
 COOKIE = "__Host-olu"

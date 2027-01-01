@@ -1,22 +1,29 @@
 """Synthetic fixtures only. No external traffic or real accounts."""
 
 import secrets
+import time
 from uuid import uuid4
+
 import pyotp
 import pytest
-from test_app import client, EDITOR, REVIEW
+from test_app import EDITOR, REVIEW, client  # noqa: F401
+
 from legal import adviser, staff
 from legal.db import connect
 from legal.perimeter import Budget
 
 
-def test_individual_mfa_logout_disable(client):
+def test_individual_mfa_logout_disable(client, monkeypatch):
+    from types import SimpleNamespace
+
+    now = int(time.time()) // 30 * 30 + 1
+    monkeypatch.setattr(staff, "time", SimpleNamespace(time=lambda: now))
     name = "staff-" + uuid4().hex
     pwd = secrets.token_urlsafe(24)
     factor = pyotp.random_base32()
     staff.provision(name, "editor", pwd, factor)
     api = "/api/staff/session"
-    data = dict(login=name, password=pwd, code=pyotp.TOTP(factor).now())
+    data = dict(login=name, password=pwd, code=pyotp.TOTP(factor).at(now - 30))
     bad = client.post(api, json={**data, "code": "invalid"})
     assert bad.status_code == 422 and pwd not in bad.text
     result = client.post(api, json=data)

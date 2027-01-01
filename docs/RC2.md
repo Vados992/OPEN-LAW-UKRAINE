@@ -1,3 +1,5 @@
+> Historical RC2 baseline. Follow [RC3](RC3.md) for all installation, authentication, browser storage, backup and deployment procedures.
+
 # Open Law Ukraine 4.0 RC2
 
 Design by Vadym Tsinderhoz · Engineering handover · 31 December 2026

@@ -282,7 +282,7 @@ def decide(
     with connect() as db:
         who = auth(db, authorization, ["reviewer"])
         row = db.execute(
-            "update verified_edges set status=%s,decided=now() where id=%s and status=%s and (proposer<>%s or %s='withdrawn') returning subject",
+            "update verified_edges set status=%s,decided=now() where id=%s and status=%s and ((proposer<>%s and exists(select from staff_accounts where login=proposer and duty='editor' and enabled)) or %s='withdrawn') returning subject",
             (action, i, "published" if action == "withdrawn" else "draft", who, action),
         ).fetchone()
         if not row:

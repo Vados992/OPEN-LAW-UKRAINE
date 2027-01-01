@@ -1,8 +1,10 @@
 """Print a redacted status suitable for a local alert agent, fail on stale ingestion."""
 
-from datetime import datetime, timezone
-from urllib.request import build_opener, ProxyHandler
-import json, os, sys
+import json
+import os
+import sys
+from datetime import UTC, datetime
+from urllib.request import ProxyHandler, build_opener
 
 
 def main():
@@ -17,7 +19,7 @@ def main():
     failures = [k for k in ("database", "worker", "indexed", "ready") if not h.get(k)]
     if os.getenv("OLU_OFFLINE") != "1":
         jobs = get("/api/status")["jobs"]
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         for key, seconds in [
             ("task_bulk", 172800),
             ("task_vote_list", 10800),
@@ -38,6 +40,6 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except (OSError,ValueError,TypeError,KeyError) as exc:
         print(json.dumps({"ok": False, "error": type(exc).__name__}))
         sys.exit(2)

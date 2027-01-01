@@ -1,10 +1,18 @@
 """Individual staff credentials. Provisioning is available only to the migration operator."""
 
-import argparse, getpass, hashlib, re, secrets, threading, time
+import argparse
+import getpass
+import hashlib
+import re
+import secrets
+import threading
+import time
+
 import pyotp
 from fastapi import APIRouter, Header, HTTPException
 from pydantic import BaseModel, Field, SecretStr
-from .db import connect, audit
+
+from .db import audit, connect
 
 router = APIRouter()
 LOGIN = r"^[a-z][a-z0-9._-]{2,63}$"
@@ -78,18 +86,28 @@ def login(p: Credentials):
             password = verifier(
                 p.password.get_secret_value(), row["salt"] if row else bytes(32)
             )
+            # A request can arrive across a 30-second boundary. Consume only
+            # the matched counter, under the account lock, never a future code.
             step = int(time.time()) // 30
+            counter = -1
+            if row and row["enabled"] and not row["locked"]:
+                otp = pyotp.TOTP(row["factor"])
+                for candidate in (step, step - 1):
+                    if candidate > row["last_step"] and otp.verify(
+                        p.code, for_time=candidate * 30
+                    ):
+                        counter = candidate
+                        break
             if (
                 row
                 and row["enabled"]
                 and not row["locked"]
-                and step > row["last_step"]
+                and counter >= 0
                 and secrets.compare_digest(password, row["verifier"])
-                and pyotp.TOTP(row["factor"]).verify(p.code, for_time=step * 30)
             ):
                 db.execute(
                     "update staff_accounts set last_step=%s,failures=0,locked_until=null where login=%s",
-                    (step, p.login),
+                    (counter, p.login),
                 )
                 key = secrets.token_urlsafe(32)
                 db.execute(

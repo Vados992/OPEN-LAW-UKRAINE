@@ -1,7 +1,8 @@
 """Run in the offline Compose pilot with a web or worker credential."""
 
-from legal.db import connect
 import os
+
+from legal.db import connect
 
 
 def main():

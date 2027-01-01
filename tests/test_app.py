@@ -149,6 +149,10 @@ def test_review_pipeline(client):
             json={**body, **k, "action": action, "reason": "тестування"},
         )
 
+    legacy = client.post("/api/staff/draft", json=body, headers=EDITOR).json()
+    with connect() as db:
+        db.execute("update approvals set editor='editor' where id=%s", (legacy["id"],))
+    assert decide("publish", k=legacy).status_code == 404
     assert decide("publish", headers=EDITOR).status_code == 403
     assert decide("publish").status_code == 200
     assert ask(client, q)["mode"] == "reviewed"
