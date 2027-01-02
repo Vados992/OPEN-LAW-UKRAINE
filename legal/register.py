@@ -364,11 +364,19 @@ def publish(db, group, blobs, origin):
         and old["manifest"].get("parser") == 3
     ):
         return old["manifest"]
+    previous_vote = None
+    if group == "floor" and old and origin != "replay":
+        from . import revisions
+
+        previous_vote = old["manifest"]["receipts"]["plenary_vote_results"]
+        revisions.remember(db)
     stats = (
         bills(db, blobs, refs, silent=origin == "replay")
         if group == "bills"
         else {"floor": floor, "dates": dates}[group](db, blobs, refs)
     )
+    if previous_vote is not None:
+        revisions.compare(db, previous_vote, refs["plenary_vote_results"])
     manifest = {"parser": 3, "receipts": refs, "stats": stats}
     db.execute(
         """insert into batch_state values(%s,%s,now()) on conflict(bundle) do update

@@ -18,11 +18,16 @@ def main():
         assert row["login"] == role and not row["elevated"]
         checks = {
             "olu_web": [
+                ("ballot_revisions", "INSERT", False),
+                ("ballot_revisions", "SELECT", True),
                 ("sections", "UPDATE", False),
                 ("audit", "INSERT", True),
                 ("reviews", "INSERT", True),
             ],
             "olu_worker": [
+                ("ballot_revisions", "INSERT", True),
+                ("ballot_revisions", "DELETE", False),
+                ("ballot_revisions", "UPDATE", False),
                 ("sections", "INSERT", True),
                 ("dossiers", "SELECT", False),
                 ("staff_accounts", "SELECT", False),

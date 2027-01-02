@@ -264,7 +264,7 @@ def cycle():
             prev = read(db, name)
             if prev.get("due", 0) > time.time():
                 continue
-            record(db, name, dict(running=True, last_ok=prev.get("last_ok")))
+            record(db, name, {**prev, "running": True})
         try:
             extra = job()
             result = dict(
@@ -273,7 +273,10 @@ def cycle():
             )
             if job is refresh_context and extra and extra.get("degraded_sources"):
                 result.update(
-                    error="ContextUnavailable", last_ok=prev.get("last_ok"), **extra
+                    error="ContextUnavailable",
+                    last_ok=prev.get("last_ok"),
+                    tries=prev.get("tries", 0) + 1,
+                    **extra,
                 )
         except Exception as exc:
             tries = prev.get("tries", 0) + 1
@@ -295,6 +298,11 @@ def main():
         guard.autocommit = True
         if not guard.execute("select pg_try_advisory_lock(38000) ok").fetchone()["ok"]:
             return
+        record(
+            guard,
+            "worker_mode",
+            {"mode": "offline" if os.getenv("OLU_OFFLINE") == "1" else "online"},
+        )
         bootstrap()
         install()
         install_corpus()

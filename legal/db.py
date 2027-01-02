@@ -32,7 +32,7 @@ def init():
     with connect() as db:
         if os.getenv("OLU_DB_ROLE"):
             if not db.execute(
-                "select 1 from schema_versions where version=4"
+                "select 1 from schema_versions where version=5"
             ).fetchone():
                 raise RuntimeError("Run the migration service first")
             return

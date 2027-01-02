@@ -117,7 +117,7 @@ def packet(d, safe=False):
             else "none, import as text",
             roles="Recorded yes, no and abstention only. Subject is the archive ID.",
             evidence="Archive receipt via /v1/evidence/{id}. Group basis html_protocol uses the event URL when mandate and choice match. Derived groups may differ from the archive and are not certified.",
-            corrections="No separate ballot correction ledger in this release. Empty stream does not certify no corrections.",
+            corrections="Changes observed since the RC4 baseline, newest first. Archive IDs only. An empty stream cannot confirm absence of earlier corrections.",
         )
     )
     files["coverage.json"] = encode(
@@ -132,12 +132,13 @@ def packet(d, safe=False):
             scope="one event, all five positions",
         )
     )
-    files["corrections.ndjson"] = b""
+    counts["corrections.ndjson"] = len(d["revisions"])
+    files["corrections.ndjson"] = b"".join(encode(r) + b"\n" for r in d["revisions"])
     files["manifest.json"] = encode(
         dict(
             release=d["release"],
             event=vote,
-            schema="olu.vote.v1",
+            schema="olu.vote.v2",
             files={
                 k: {"sha256": digest(v), "rows": counts.get(k)}
                 for k, v in files.items()

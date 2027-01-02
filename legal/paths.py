@@ -9,6 +9,7 @@ from fastapi.encoders import jsonable_encoder
 from .db import connect, read
 from .register import KEYS, SOURCES, GROUPS, kind
 from .indexer import source
+from .revisions import history as revision_history
 from .parliament import MEETING
 from .context_sources import references
 
@@ -25,7 +26,7 @@ def version(db):
     return hashlib.sha256(
         json.dumps(
             db.execute(
-                "select bundle,manifest from batch_state order by bundle"
+                "select bundle,manifest,(select max(id) from ballot_revisions) as revision from batch_state order by bundle"
             ).fetchall(),
             sort_keys=True,
         ).encode()
@@ -455,6 +456,7 @@ def ballots(
             release=v,
             groups=groups,
             by_group=by_group,
+            revisions=revision_history(db, event),
             checked_rows=matched,
             faction_disagreements=dissent,
             html_total=len(expected),

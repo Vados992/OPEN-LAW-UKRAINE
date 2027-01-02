@@ -3,7 +3,6 @@
 import json
 import os
 import sys
-from datetime import UTC, datetime
 from urllib.request import ProxyHandler, build_opener
 
 
@@ -17,22 +16,14 @@ def main():
 
     h = get("/health")
     failures = [k for k in ("database", "worker", "indexed", "ready") if not h.get(k)]
-    if os.getenv("OLU_OFFLINE") != "1":
-        jobs = get("/api/status")["jobs"]
-        now = datetime.now(UTC)
-        for key, seconds in [
-            ("task_bulk", 172800),
-            ("task_vote_list", 10800),
-            ("task_refresh_bills", 172800),
-        ]:
-            job = jobs.get(key, {})
-            stamp = job.get("last_ok")
-            if (
-                not stamp
-                or job.get("error")
-                or (now - datetime.fromisoformat(stamp)).total_seconds() > seconds
-            ):
-                failures.append(key)
+    status = get("/v1/freshness")
+    mode = "offline" if os.getenv("OLU_OFFLINE") == "1" else "online"
+    if status["mode"] != mode:
+        failures.append("ingestion_mode")
+    if mode == "online":
+        failures.extend(
+            feed["id"] for feed in status["feeds"] if feed["state"] != "recent"
+        )
     print(json.dumps({"ok": not failures, "attention": failures}))
     return bool(failures)
 
@@ -40,6 +31,6 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (OSError,ValueError,TypeError,KeyError) as exc:
+    except (OSError, ValueError, TypeError, KeyError) as exc:
         print(json.dumps({"ok": False, "error": type(exc).__name__}))
         sys.exit(2)

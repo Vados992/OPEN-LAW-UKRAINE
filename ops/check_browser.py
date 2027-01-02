@@ -40,6 +40,10 @@ with sync_playwright() as pw:
                 tab.select_option("select[name=choice]", "for")
                 tab.click("#filter button")
                 tab.get_by_text("Знайдено · 273", exact=True).wait_for()
+            if slug == "sources":
+                tab.get_by_text("Стан синхронізації", exact=True).first.wait_for()
+                tab.get_by_text("Зміни протоколів", exact=True).first.wait_for()
+                assert tab.locator(".syncrow").count() == 9
             if slug == "requests":
                 tab.on("dialog", lambda dialog: dialog.accept())
                 tab.locator("button[data-create]").first.click()

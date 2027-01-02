@@ -13,6 +13,12 @@ def probe(get):
     summary = report["summary"]
     if not all(summary.get(k) for k in ("acts", "bills", "votes", "choices")):
         raise RuntimeError("One of the requested datasets is empty")
+    sync = get("/v1/freshness")
+    if len(sync["feeds"]) != 9 or sync["mode"] not in ("online", "offline"):
+        raise RuntimeError("No current worker mode or incomplete source status")
+    revisions = get("/v1/ballot-revisions?limit=1")
+    if revisions["release"] != report["release"]:
+        raise RuntimeError("Publication changed during preflight. Retry.")
     proposal = get("/v1/bills/8313/timeline")
     if not proposal.get("initiators") or not any(
         r["event"] == 25565 for r in proposal["votes"]
@@ -37,6 +43,8 @@ def probe(get):
         "ok": True,
         "release": report["release"],
         "summary": summary,
+        "synchronization_mode": sync["mode"],
+        "all_jobs_current": sync["synchronized"],
         "model": "not tested",
         "external_sources": "not tested",
     }

@@ -42,6 +42,10 @@ jobs:
           done
           docker compose logs --tail 40 worker web
           exit 1
+      - name: Restore and quarantine an encrypted offline snapshot
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: bash ops/ci-recovery.sh
       - if: always()
         run: docker compose --profile ai down -v || true
       - name: Run real local model against public legal extracts

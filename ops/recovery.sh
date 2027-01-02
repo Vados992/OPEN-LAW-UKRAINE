@@ -52,6 +52,7 @@ case "$action" in
     sql "$target" <<<"$audit_sql" >"$tmp/restored"
     cmp "$tmp/audit" "$tmp/restored"
     sql "$target" <ops/quarantine.sql
+    echo "Verified audit match and isolation of restored records"
     echo "Restored, reconciled, quarantined. Elapsed ${SECONDS}s. Removing disposable database."
     ;;
   *) exit 2 ;;

@@ -152,3 +152,14 @@ CREATE INDEX IF NOT EXISTS citizen_expiry ON citizen_sessions(expires);
 CREATE INDEX IF NOT EXISTS dossier_session ON dossiers(session_hash);
 CREATE INDEX IF NOT EXISTS dossier_created ON dossiers(created);
 INSERT INTO schema_versions(version) VALUES(4) ON CONFLICT DO NOTHING;
+
+-- RC4: differences between successive accepted parliamentary imports.
+CREATE TABLE IF NOT EXISTS ballot_revisions (
+ id bigserial PRIMARY KEY, event integer NOT NULL,
+ prior_receipt bigint NOT NULL REFERENCES receipts,
+ next_receipt bigint NOT NULL REFERENCES receipts,
+ observed timestamptz NOT NULL DEFAULT clock_timestamp(),
+ change text NOT NULL CHECK(change IN ('amended','withheld','restored','removed')),
+ detail jsonb NOT NULL);
+CREATE INDEX IF NOT EXISTS revisions_by_vote ON ballot_revisions(event,id DESC);
+INSERT INTO schema_versions(version) VALUES(5) ON CONFLICT DO NOTHING;

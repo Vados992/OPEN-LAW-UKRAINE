@@ -59,12 +59,18 @@ async function parliamentaryPage(page,a,put){
   let top=`<section class="grid"><article><div class="kicker">IX скликання</div><h2><a href="#bills">${count(s.bills)} карток</a></h2>${count(s.amendments)} записів про поправки</article>
   <article><div class="kicker">${e(s.first_day)} — ${e(s.last_day)}</div><h2><a href="#votes">${count(s.votes)} голосувань</a></h2>${count(s.choices)} позицій у протоколах</article>
   <article><div class="kicker">Частковий архів</div><h2><a href="#acts">${count(s.acts)} актів</a></h2><a href="#sources">Джерела та розбіжності →</a></article></section>`
-  if(page==='sources')return put(top+`<p>Контрольний код наборів · ${e(c.release)}. Дата запису про редакцію не гарантує наявності тексту. Довідкові ресурси не є автоматичним імпортом.</p>`+
+  if(page==='sources'){
+   const qs=new URLSearchParams({release:a.get('release')||c.release})
+   if(a.has('before'))qs.set('before',a.get('before'))
+   const [syn,log]=await Promise.all([v1('freshness'),v1('ballot-revisions?'+qs)])
+   const moreLog=log.next_before?'<p><a href="#sources?before='+enc(log.next_before)+'&amp;release='+enc(log.release)+'">Попередні записи журналу →</a></p>':''
+   return put(top+renderSync(syn)+renderRevisions(log.rows)+moreLog+`<p>Контрольний код наборів · ${e(c.release)}. Дата запису про редакцію не гарантує наявності тексту. Довідкові ресурси не є автоматичним імпортом.</p>`+
    block('Лише підсумки джерела · поіменні дані не пройшли перевірку',c.withheld,x=>e(x.event)+' · '+e(JSON.stringify(x.summary)))+
    block('Розбіжності',c.issues,x=>e([x.section,x.ref,x.reason].join(' · ')))+
    block('Завантажені набори',c.batches,x=>e(x.bundle)+' · '+e(date(x.published))+' · '+e(JSON.stringify(x.manifest.stats)))+
    block('Походження файлів',Object.entries(c.receipts),([k,x])=>makeLink(x.url,k)+' · '+e(x.status)+' · '+e(x.digest))+
    Object.entries(c.registers).map(([k,x])=>`<article><small>${e(k)} · ${e(x.status)}</small><h3>${makeLinkReference(x)}</h3>${e(x.note)}</article>`).join(''))
+  }
   const alerts=await v1('alerts?offset='+offset)
   return put(top+`<article><h2>Простежити рішення</h2><p>${billA('8313','Відпустки')} · автори, поправки й поіменні голосування</p><p>${billA('14000','Державний бюджет')} · ${billA('14208','Кошторис Верховної Ради')}</p><a href="#requests">Мої звернення →</a></article>
   <h2>Теми для перевірки</h2><p class="sub">Збіги за ключовими словами серед реєстрацій за 30 днів до останньої дати в архіві. Це не підтвердження майбутнього голосування.</p>`+alerts.map(billRow).join('')+more(60,alerts.length>0))
@@ -83,6 +89,7 @@ async function parliamentaryPage(page,a,put){
   <div class="line">${makeLink(d.url,'Протокол ВРУ')} ${d.bill?billA(d.bill,'До проєкту'):''}</div></article>
   <p class="sub">${d.html_total?'Збіг ідентифікатора й позиції з HTML-протоколом · '+d.checked_rows+' з '+d.html_total+' записів. Розбіжності у фракціях · '+d.faction_disagreements+'. Для зіставлених позицій показано фракцію з HTML-протоколу.':'Звірено суми в архіві. Окремий HTML-протокол не завантажено. Архівна фракція може відрізнятися від фракції на дату події.'}</p>
   ${block('Позиції за фракціями',Object.entries(d.by_group),([g,v])=>e(d.groups[g])+'<br>'+e(Object.entries(v).map(([k,n])=>choices[k]+' '+n).join(' · ')))}
+  ${renderRevisions(d.revisions)}
   <p class="line"><a href="/v1/export/votes/${id}?safe=true&amp;release=${enc(d.release)}">Таблиці для перегляду · ZIP</a><a href="/v1/export/votes/${id}?release=${enc(d.release)}">Повний протокол · CSV для обробки</a></p><form class="line" id="filter">${select('choice','Усі позиції',choices)}${select('group','Усі фракції',d.groups)}
   <input name="member" aria-label="Депутат" value="${e(a.get('member'))}" placeholder="Прізвище"><button>Застосувати</button></form>
   <h3>Знайдено · ${count(d.matched)}</h3><article>${d.rows.map(r=>`<div class="rollrow"><b>${memberA(r)}</b><span>${e(choices[r.choice])}</span><small>${e(r.faction)}${r.group_basis==='archive_unverified'?' · на дату голосування не підтверджено':r.group!==r.archive_group?' · архів вказує іншу фракцію':''}</small></div>`).join('')||nothing}</article>`+more(100,offset+100<d.matched))
@@ -173,4 +180,28 @@ async function requestsPage(put){
 
 function makeLinkReference(x){
  return /^https:\/\/([a-z0-9-]+\.)*(gov\.ua|w3\.org|nist\.gov)\//i.test(x.url)?'<a rel="noopener" target="_blank" href="'+e(x.url)+'">'+e(x.title)+' ↗</a>':e(x.title)
+}
+
+// Synchronization timestamps reflect local checks. They do not prove legal validity.
+function renderSync(s){
+ const modes={online:'Оновлення ввімкнено',offline:'Локальний архів',stopped:'Завантажувач зупинено',unknown:'Режим не встановлено'}
+ const states={pending:'Немає успішної перевірки',recent:'У межах інтервалу',stale:'Перевірка прострочена',degraded:'Помилка оновлення',invalid:'Некоректна дата',stalled:'Завдання затримується'}
+ return '<section aria-label="Стан синхронізації"><article><div class="kicker">Стан синхронізації</div><h2>'+e(modes[s.mode])+'</h2>'+
+ '<p>Час останньої успішної перевірки показує, коли система отримала дані. Чинність конкретної норми перевіряйте в першоджерелі.</p>'+
+ s.feeds.map(x=>'<div class="syncrow"><div><b>'+e(x.label)+'</b><br><small>'+e(x.running?'Перевірка триває · ':'')+e(states[x.state])+(x.degraded_sources.length?' · '+e(x.degraded_sources.join(', ')):'')+'</small></div><div>'+e(date(x.last_success))+'<br><small>Поріг · '+e(x.threshold_hours)+' год</small></div></div>').join('')+'</article></section>'
+}
+function revisionCard(r){
+ const names={amended:'Зміна протоколу',withheld:'Поіменні дані на перевірці',restored:'Протокол знову доступний',removed:'Зник з нового набору'}
+ const pos=x=>x?e(choices[x.choice]||x.choice)+' · група '+e(x.archive_group):'—'
+ const totals=x=>x?e(x.yes??x.for??'—'):'—'
+ const d=r.detail
+ const item=r.change==='removed'||r.change==='withheld'?'№ '+e(r.event):voteA(r)
+ return '<article><div class="kicker">'+e(date(r.observed))+'</div><h3>'+item+' · '+e(names[r.change])+'</h3>'+
+ '<p>За · '+totals(d.before)+' → '+totals(d.after)+'</p>'+
+ block('Зміни за архівним ідентифікатором',d.positions,x=>'ID '+e(x.archive_id)+' · '+pos(x.before)+' → '+pos(x.after))+
+ '<small>Джерела · <a href="/v1/evidence/'+enc(r.prior_receipt)+'">попередній файл</a> → <a href="/v1/evidence/'+enc(r.next_receipt)+'">новий файл</a></small></article>'
+}
+function renderRevisions(rows){
+ return '<section aria-label="Історія протоколів"><h2>Зміни протоколів</h2><p class="sub">Порівняння завантажених наборів з моменту підключення журналу. Зміна запису в архіві не означає повторне голосування.</p>'+
+ (rows.length?rows.map(revisionCard).join(''):'<p>У журналі ще немає змін для цієї вибірки. Раніші виправлення могли не потрапити до нього.</p>')+'</section>'
 }

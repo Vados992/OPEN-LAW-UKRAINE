@@ -38,3 +38,7 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION public.olu_expire() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.olu_expire() TO olu_worker;
+
+GRANT SELECT ON ballot_revisions TO olu_worker, olu_web;
+GRANT INSERT ON ballot_revisions TO olu_worker;
+GRANT USAGE ON SEQUENCE ballot_revisions_id_seq TO olu_worker;

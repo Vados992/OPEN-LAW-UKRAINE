@@ -18,8 +18,8 @@ function follow(ref){return `<button type="button" class="alt" data-watch="${e(r
 function flag(r){return `<button class="alt" data-pin="${e(JSON.stringify({reg:r.reg,seq:r.seq,sha:r.sha}))}">Повідомити про помилку</button>`}
 function evidence(r,i){return `<details><summary>[${i+1}] ${e(r.title)} ${r.article?' · ст. '+e(r.article):''}<br><small>${e(r.reg)} · ред. ${day(r.edition)} ${r.stale?' · оновлення потрібне':''}</small></summary><p class="text">${e(r.content)}</p><div class="line">${makeLink(r.link,'Джерело')}<a href="${doclink(r)}">Відкрити акт</a>${flag(r)}</div></details>`}
 async function status(){
- const s=statusData=await api('status')
- $('#health').textContent=`${s.indexed.toLocaleString('uk-UA')} текстів · ${s.jobs.bulk?'реєстр ВРУ':'стартовий набір'}`
+ const [s,f]=await Promise.all([api('status'),v1('freshness')]);statusData=s
+ $('#health').textContent=`${s.indexed.toLocaleString('uk-UA')} текстів · ${f.mode==='offline'?'офлайн-архів':f.synchronized?'синхронізовано':'перевірте джерела'}`
  const events=await api('changes?since='+(Number(localStorage.seen)||0))
  $('#badge').textContent=events.filter(x=>watch.includes(x.ref)&&x.id>Number(localStorage.seen||0)).length||''
  return s

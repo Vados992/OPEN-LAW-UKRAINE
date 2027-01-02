@@ -2,7 +2,7 @@
 BEGIN;
 DO $$
 BEGIN
- IF current_database() NOT LIKE 'olu_drill_%' AND current_database() NOT LIKE 'olu_restore_%' THEN
+ IF current_database() !~ '^olu_(drill|restore)_[a-zA-Z0-9_]+$' THEN
    RAISE EXCEPTION 'Isolated recovery database required';
  END IF;
  IF EXISTS(SELECT FROM staff_accounts) OR EXISTS(SELECT FROM staff_sessions)

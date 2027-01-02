@@ -14,7 +14,7 @@ from .worker import enqueue
 from .catalog import router
 from .perimeter import precheck, deny
 from fastapi.exceptions import RequestValidationError
-from . import paths, civic, exports, staff
+from . import paths, civic, exports, staff, revisions, freshness
 
 
 @asynccontextmanager
@@ -23,9 +23,11 @@ async def startup(app):
     yield
 
 
-app = FastAPI(title="Open Law Ukraine", version="4.0.0-rc3", lifespan=startup)
+app = FastAPI(title="Open Law Ukraine", version="4.0.0-rc4", lifespan=startup)
 app.include_router(router)
 app.include_router(staff.router)
+app.include_router(revisions.router)
+app.include_router(freshness.router)
 app.include_router(paths.router)
 app.include_router(civic.router)
 app.include_router(exports.router)
