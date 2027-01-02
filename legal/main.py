@@ -6,7 +6,8 @@ from fastapi import FastAPI, HTTPException, Header, Query, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
-from .db import ROOT, connect, init, event, audit
+from .db import ROOT, connect, init, event, audit, web_connections
+from psycopg_pool import PoolTimeout, TooManyRequests
 from .indexer import source, reg_ok, signature_lines
 from .adviser import answer, retrieve, explicit_exception_lost, model_url
 from .parliament import MON
@@ -19,8 +20,9 @@ from . import paths, civic, exports, staff, revisions, freshness
 
 @asynccontextmanager
 async def startup(app):
-    init()
-    yield
+    with web_connections():
+        init()
+        yield
 
 
 app = FastAPI(title="Open Law Ukraine", version="4.0.0-rc4", lifespan=startup)
@@ -54,6 +56,12 @@ async def guard(req: Request, call_next):
             "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
         )
     return resp
+
+
+@app.exception_handler(PoolTimeout)
+@app.exception_handler(TooManyRequests)
+async def busy(req, exc):
+    return deny(503)
 
 
 @app.exception_handler(RequestValidationError)
@@ -127,7 +135,12 @@ def acts(
 @app.get("/api/document")
 def document(reg: str, sha: str = "", offset: int = Query(0, ge=0), article: str = ""):
     with connect() as db:
-        a = need(db.execute("select reg,title,number,source_id,status,origin,edition,current_sha,searchable,active,meta,checked from acts where reg=%s", (reg,)).fetchone())
+        a = need(
+            db.execute(
+                "select reg,title,number,source_id,status,origin,edition,current_sha,searchable,active,meta,checked from acts where reg=%s",
+                (reg,),
+            ).fetchone()
+        )
         versions = db.execute(
             "select sha,edition,observed,source from versions where reg=%s order by observed desc",
             (reg,),

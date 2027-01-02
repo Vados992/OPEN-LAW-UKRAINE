@@ -8,6 +8,7 @@ from collections import Counter
 from time import perf_counter
 
 import httpx
+
 from legal.main import app
 
 CASES = (
@@ -57,11 +58,14 @@ async def sample(client, rate):
 async def main():
     if os.getenv("OLU_OFFLINE") != "1" or os.getenv("OLU_DB_ROLE") != "olu_web":
         raise SystemExit("Require the offline test database and restricted web role")
-    async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
-        base_url="http://127.0.0.1",
-        trust_env=False,
-    ) as client:
+    async with (
+        app.router.lifespan_context(app),
+        httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
+            base_url="http://127.0.0.1",
+            trust_env=False,
+        ) as client,
+    ):
         samples = [await sample(client, rate) for rate in (30, 90)]
     print(
         json.dumps(

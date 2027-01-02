@@ -56,6 +56,10 @@ def test_roll_call_transition_and_export(client):
         revisions.remember(db)
         db.execute("update floor_votes set roster='82:5:2|81:5:1'")
         assert revisions.compare(db, old, old) == 0
+    for offset in range(3):
+        page = client.get(f"/v1/votes/90001/ballots?offset={offset}&limit=1").json()
+        assert page["matched"] == 2 and page["by_group"]["5"]["for"] == 1
+        assert [x["id"] for x in page["rows"]] == [82, 81][offset : offset + 1]
     base = client.get("/v1/votes/90001").json()["release"]
     with connect() as db:
         with db.transaction(force_rollback=True):

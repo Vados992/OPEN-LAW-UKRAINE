@@ -2,7 +2,7 @@
 
 import os
 
-from legal.db import connect
+from legal.db import connect, web_connections
 
 
 def main():
@@ -42,6 +42,23 @@ def main():
                 ).fetchone()["allowed"]
                 is expected
             )
+    if role == "olu_web":
+        # Verify that a session-level value cannot cross a checkout boundary.
+        # With at most 12 backends, at least one must be reused.
+        seen = set()
+        with web_connections():
+            for _ in range(24):
+                with connect() as db:
+                    row = db.execute("""select current_user as login, pg_backend_pid() as pid,
+                       current_setting('olu.pool_probe', true) as probe""").fetchone()
+                    assert row["login"] == role and not row["probe"]
+                    if row["pid"] in seen:
+                        break
+                    seen.add(row["pid"])
+                    db.execute("set olu.pool_probe = 'prior_checkout'")
+            else:
+                raise RuntimeError("No reused connection tested")
+        print("Web session reset OK")
     print(role, "permissions OK")
 
 

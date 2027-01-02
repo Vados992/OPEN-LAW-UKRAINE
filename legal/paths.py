@@ -396,6 +396,7 @@ def ballots(
             str(x["id"]): x["name"] for x in db.execute("select * from fractions")
         }
         items = []
+        filtered_count = 0
         official = db.execute(
             "select detail from votes where key=%s", ("vot-" + str(event) + "_skl9",)
         ).fetchone()
@@ -426,7 +427,9 @@ def ballots(
                 g = pair[0]
                 dissent += int(g != original)
                 basis = "html_protocol"
-            by_group.setdefault(g, {k: 0 for k in KEYS})[key] += 1
+            if g not in by_group:
+                by_group[g] = dict.fromkeys(KEYS, 0)
+            by_group[g][key] += 1
             seen.add(p["code"])
             if (
                 c
@@ -437,6 +440,9 @@ def ballots(
                 and member.casefold()
                 not in (p["name"] + " " + str(p["code"])).casefold()
             ):
+                continue
+            filtered_count += 1
+            if filtered_count <= offset or len(items) == limit:
                 continue
             items.append(
                 dict(
@@ -451,8 +457,8 @@ def ballots(
         return dict(
             **f,
             scope=kind(f["title"])[0],
-            rows=items[offset : offset + limit],
-            matched=len(items),
+            rows=items,
+            matched=filtered_count,
             release=v,
             groups=groups,
             by_group=by_group,
