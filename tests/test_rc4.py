@@ -200,7 +200,7 @@ def test_search_tracks_updated_ukrainian_title_and_number(client):
     with connect() as db:
         with db.transaction(force_rollback=True):
             db.execute(
-                "insert into acts(reg,title,number) values('tmp-check','Єдина назва','Ї-Ґ')"
+                "insert into acts(reg,title,number,origin) values('tmp-check','Єдина назва','Ї-Ґ','test')"
             )
             db.execute("update acts set title='Інша назва' where reg='tmp-check'")
             row = db.execute(
