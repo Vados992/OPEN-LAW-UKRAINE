@@ -1,0 +1,73 @@
+name: RC4 clean reproducibility audit
+on:
+  push:
+    branches: ['audit/reproducibility-rc4']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Record environment
+        run: |
+          git rev-parse HEAD
+          docker version
+          docker compose version
+      - name: Clean offline build and start
+        run: sh start.sh --offline
+      - name: Verify bundled archives
+        run: docker compose run --rm --no-deps web python -m legal.bundles
+      - name: Wait for import and functional preflight
+        run: |
+          for i in $(seq 1 180); do
+            if docker compose exec -T web python -m legal.preflight > preflight.json 2>preflight.err; then
+              cat preflight.json
+              exit 0
+            fi
+            sleep 5
+          done
+          cat preflight.err
+          exit 1
+      - name: Verify database roles
+        run: |
+          docker compose exec -T web python -m ops.verify_roles
+          docker compose exec -T worker python -m ops.verify_roles
+      - name: Verify corpus size
+        run: |
+          python -c 'import json; d=json.load(open("preflight.json")); assert d["summary"]["acts"] >= 2969, d'
+      - name: Restart and verify persistence
+        run: |
+          docker compose down
+          sh start.sh --offline
+          for i in $(seq 1 120); do
+            if docker compose exec -T web python -m legal.preflight > restart.json 2>restart.err; then
+              python -c 'import json; a=json.load(open("preflight.json")); b=json.load(open("restart.json")); assert a["summary"] == b["summary"], (a,b)'
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+      - name: Collect logs
+        if: always()
+        run: |
+          docker compose ps -a > compose-status.txt || true
+          docker compose logs --no-color > compose.log 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc4-audit
+          path: |
+            preflight.json
+            preflight.err
+            restart.json
+            restart.err
+            compose-status.txt
+            compose.log
+      - name: Cleanup
+        if: always()
+        run: docker compose down -v
