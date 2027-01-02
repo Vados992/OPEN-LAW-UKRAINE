@@ -44,6 +44,10 @@ CREATE TABLE IF NOT EXISTS catalogue(reg text PRIMARY KEY, title text, seen time
 CREATE OR REPLACE FUNCTION folded(text) RETURNS text LANGUAGE sql IMMUTABLE AS $$
  SELECT lower(translate($1,'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ','абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'))
 $$;
+-- Calculate Ukrainian lower-case values once per write, including on C locales.
+ALTER TABLE acts
+ ADD COLUMN IF NOT EXISTS title_fold text GENERATED ALWAYS AS (folded(title)) STORED,
+ ADD COLUMN IF NOT EXISTS number_fold text GENERATED ALWAYS AS (folded(number)) STORED;
 CREATE INDEX IF NOT EXISTS queue_pending ON queue(priority,retry);
 CREATE INDEX IF NOT EXISTS change_refs ON changes(ref,id);
 CREATE TABLE IF NOT EXISTS vote_queue(key text PRIMARY KEY, retry timestamptz DEFAULT now());

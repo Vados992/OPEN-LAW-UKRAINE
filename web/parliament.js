@@ -195,9 +195,16 @@ function revisionCard(r){
  const pos=x=>x?e(choices[x.choice]||x.choice)+' · група '+e(x.archive_group):'—'
  const totals=x=>x?e(x.yes??x.for??'—'):'—'
  const d=r.detail
+ const comparable=d.positions.filter(x=>x.before&&x.after)
+ const different=comparable.filter(x=>x.before.choice!==x.after.choice).length
+ const groups=comparable.filter(x=>x.before.archive_group!==x.after.archive_group).length
+ const roster=d.positions.length-comparable.length
+ const explanation=r.change!=='amended'?'':(groups>0&&!different&&!roster&&JSON.stringify(d.before)===JSON.stringify(d.after)
+  ?'<p class="warn">Змінилися лише коди груп у джерелі. Позиції депутатів і підсумки голосування не змінилися.</p>'
+  :'<p>Змінені позиції · '+count(different)+' · зміни коду групи · '+count(groups)+' · додано або вилучено записів · '+count(roster)+'</p>')
  const item=r.change==='removed'||r.change==='withheld'?'№ '+e(r.event):voteA(r)
  return '<article><div class="kicker">'+e(date(r.observed))+'</div><h3>'+item+' · '+e(names[r.change])+'</h3>'+
- '<p>За · '+totals(d.before)+' → '+totals(d.after)+'</p>'+
+ '<p>За · '+totals(d.before)+' → '+totals(d.after)+'</p>'+explanation+
  block('Зміни за архівним ідентифікатором',d.positions,x=>'ID '+e(x.archive_id)+' · '+pos(x.before)+' → '+pos(x.after))+
  '<small>Джерела · <a href="/v1/evidence/'+enc(r.prior_receipt)+'">попередній файл</a> → <a href="/v1/evidence/'+enc(r.next_receipt)+'">новий файл</a></small></article>'
 }

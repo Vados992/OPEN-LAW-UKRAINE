@@ -118,8 +118,8 @@ def acts(
     with connect() as db:
         return db.execute(
             """select reg,title,number,edition,status,active,searchable,origin from acts
-        where folded(title) like %s or reg like %s or folded(number) like %s
-        order by (reg=%s or folded(number)=%s) desc nulls last, active desc,searchable desc,length(title),reg limit 40 offset %s""",
+        where title_fold like %s or reg like %s or number_fold like %s
+        order by (reg=%s or number_fold=%s) desc nulls last, active desc,searchable desc,length(title),reg limit 40 offset %s""",
             (needle, needle, needle, q.lower(), q.lower(), offset),
         ).fetchall()
 
@@ -127,7 +127,7 @@ def acts(
 @app.get("/api/document")
 def document(reg: str, sha: str = "", offset: int = Query(0, ge=0), article: str = ""):
     with connect() as db:
-        a = need(db.execute("select * from acts where reg=%s", (reg,)).fetchone())
+        a = need(db.execute("select reg,title,number,source_id,status,origin,edition,current_sha,searchable,active,meta,checked from acts where reg=%s", (reg,)).fetchone())
         versions = db.execute(
             "select sha,edition,observed,source from versions where reg=%s order by observed desc",
             (reg,),

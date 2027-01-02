@@ -34,6 +34,7 @@ jobs:
             if curl -sf http://127.0.0.1:8000/health | grep -Eq '"ready": *true'; then
               docker compose exec -T web python -m legal.preflight
               for role in web worker; do docker compose exec -T "$role" python -m ops.verify_roles; done
+              docker compose exec -T web python -m legal.verify_evidence
               docker compose exec -T web python -m pip check
               OLU_OFFLINE=1 python -m ops.monitor
               exit 0

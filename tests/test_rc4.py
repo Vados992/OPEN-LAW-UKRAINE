@@ -118,3 +118,126 @@ def test_roll_call_transition_and_export(client):
         )
         == 4
     )
+
+
+def test_receipt_reconciliation(client):
+    import gzip, hashlib
+    from legal.verify_evidence import validate_receipt, verify
+    import pytest
+
+    bad = {
+        "id": 1,
+        "data": gzip.compress(b"case A"),
+        "digest": hashlib.sha256(b"case B").hexdigest(),
+    }
+    with pytest.raises(ValueError, match="Receipt mismatch"):
+        validate_receipt(bad)
+
+    def archive(pos):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr(
+                "plenary_vote_results-skl9.tsv",
+                "id_event\tresults\n90999\t" + pos + "\n",
+            )
+        return buf.getvalue()
+
+    with connect() as db:
+        with db.transaction(force_rollback=True):
+            # Scope this test to actual archive bytes, isolated from synthetic non-ZIP receipts.
+            db.execute("delete from ballot_revisions")
+            before = capture(
+                db, "plenary_vote_results", archive("1:2:1|2:5:0"), "snapshot"
+            )
+            after = capture(
+                db, "plenary_vote_results", archive("1:5:1|2:5:0"), "snapshot"
+            )
+            db.execute(
+                """insert into floor_votes values(90999,2,'2025-01-02',1,0,0,0,1,false,'1:2:1|2:5:0',%s)""",
+                (before,),
+            )
+            revisions.remember(db)
+            db.execute(
+                "update floor_votes set roster='1:5:1|2:5:0',receipt=%s where event=90999",
+                (after,),
+            )
+            assert revisions.compare(db, before, after) == 1
+            r = verify(db)
+            assert r["comparisons"] == r["positions"] == r["group_code_changes"] == 1
+            assert not r["choice_changes"] and not r["added_or_removed"]
+            db.execute(
+                """update ballot_revisions set detail='{"positions":[]}'::jsonb"""
+            )
+            with pytest.raises(ValueError, match="Roll-call mismatch"):
+                verify(db)
+
+
+def test_one_stalled_source_does_not_skip_other_jobs(client, monkeypatch):
+    from legal import worker
+    from legal.db import read
+
+    def catalogue():
+        raise TimeoutError("synthetic feed delay")
+
+    def recent():
+        return None
+
+    monkeypatch.setattr(worker, "JOBS", {catalogue: 180, recent: 14400})
+    with connect() as db:
+        record(db, "task_catalogue", {"last_ok": "2026-03-01T10:00:00+00:00"})
+    worker.cycle()
+    with connect() as db:
+        first = read(db, "task_catalogue")
+        assert first["error"] == "TimeoutError" and first["tries"] == 1
+        assert first["last_ok"] == "2026-03-01T10:00:00+00:00"
+        assert read(db, "task_recent")["last_ok"]
+    worker.cycle()
+    with connect() as db:
+        assert read(db, "task_catalogue") == first
+
+
+def test_search_tracks_updated_ukrainian_title_and_number(client):
+    with connect() as db:
+        with db.transaction(force_rollback=True):
+            db.execute(
+                "insert into acts(reg,title,number) values('tmp-check','Єдина назва','Ї-Ґ')"
+            )
+            db.execute("update acts set title='Інша назва' where reg='tmp-check'")
+            row = db.execute(
+                "select title_fold,number_fold from acts where reg='tmp-check'"
+            ).fetchone()
+            assert row == {"title_fold": "інша назва", "number_fold": "ї-ґ"}
+    matched = client.get("/api/acts", params={"q": "КОНСТИТУЦІЯ"}).json()
+    assert any(item["reg"] == "254к/96-вр" for item in matched)
+
+
+def test_model_requires_quantity_and_limits_without_disclosing_question(monkeypatch):
+    from legal import adviser
+    import httpx
+
+    quote = "Стаття 6. Відпустка надається тривалістю не менш як 24 календарних дні за відпрацьований робочий рік."
+
+    def post(url, **options):
+        request = options["json"]["messages"]
+        assert "PRIVATE-QUESTION" not in repr(request)
+        assert "не менш як" in repr(request)
+        return httpx.Response(
+            200,
+            request=httpx.Request("POST", url),
+            json={
+                "message": {
+                    "content": '{"summary":"Відпустка надається тривалістю не менш як кілька днів за відпрацьований робочий рік."}'
+                }
+            },
+        )
+
+    monkeypatch.delenv("OLU_DB_ROLE", raising=False)
+    monkeypatch.setenv("OLLAMA_URL", "http://127.0.0.1:11434")
+    monkeypatch.setattr(adviser.httpx, "post", post)
+    diag = {}
+    assert (
+        adviser.model("PRIVATE-QUESTION", [{"content": quote}], diagnostics=diag)
+        is None
+    )
+    assert diag == {"reason": "quantity"}
+    assert adviser.body_numbers(quote) == {"24"}

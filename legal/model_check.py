@@ -18,15 +18,20 @@ def check():
         rows = retrieve(question, reg)
         if not rows or rows[0]["reg"] != reg:
             raise RuntimeError("No matching fragment for " + reg)
+        diagnostics = {}
         try:
-            result = model(question, rows)
+            result = model(question, rows, diagnostics=diagnostics)
         except (ValueError, TypeError, KeyError, AttributeError):
+            diagnostics["reason"] = "invalid_output"
             result = None
         if result:
             assert result["quote"] in rows[result["citation"] - 1]["content"]
             accepted += 1
         print(
-            json.dumps(dict(reg=reg, answer=result or "abstained"), ensure_ascii=False),
+            json.dumps(
+                dict(reg=reg, answer=result or "abstained", **diagnostics),
+                ensure_ascii=False,
+            ),
             flush=True,
         )
     print(

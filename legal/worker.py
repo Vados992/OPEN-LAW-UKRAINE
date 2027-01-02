@@ -42,7 +42,8 @@ def request(path, meeting=False):
             "GET",
             url,
             headers={"User-Agent": "OpenData", "Accept-Encoding": "identity"},
-            timeout=120,
+            # Keep a slow HTML catalogue from occupying a complete import window.
+            timeout=httpx.Timeout(120 if path.endswith(".zip") else 35, connect=12),
         ) as r:
             if r.status_code in (403, 429, 503):
                 header = r.headers.get("retry-after", "")

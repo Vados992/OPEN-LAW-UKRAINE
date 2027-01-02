@@ -143,7 +143,7 @@ def search(
                 (x, offset),
             ).fetchall(),
             acts=db.execute(
-                "select reg,title,edition from acts where active and (reg like %s or folded(title) like %s or folded(number) like %s) order by reg limit 25 offset %s",
+                "select reg,title,edition from acts where active and (reg like %s or title_fold like %s or number_fold like %s) order by reg limit 25 offset %s",
                 (x, x, x, offset),
             ).fetchall(),
             votes=motions(db, n, offset),
